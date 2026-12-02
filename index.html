@@ -3,183 +3,255 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#1e1b18">
+<meta name="theme-color" content="#1e1e1e">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>كاشير الكافيه - نظام إدارة المبيعات</title>
+<title>كاشير الكافيه - Aronium Style</title>
 <style>
   :root {
-    --bg: #f4f1ea;
-    --surface: #ffffff;
-    --primary: #3c2a21;
-    --accent: #d4a373;
-    --accent-dark: #b08253;
-    --success: #2d6a4f;
-    --danger: #c1121f;
-    --warning: #e07a5f;
-    --text: #1a1a1a;
-    --muted: #6c757d;
-    --border: #e2dcd0;
+    --bg-dark: #1e1e1e;
+    --surface: #2b2b2b;
+    --surface-hover: #363636;
+    --border: #404040;
+    --text: #f0f0f0;
+    --muted: #9e9e9e;
+    --green: #2e7d32;
+    --green-bright: #4caf50;
+    --blue: #1976d2;
+    --red: #c62828;
+    --orange: #ef6c00;
   }
-  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 75px; }
-  
-  /* Header */
-  header {
-    background: var(--primary); color: #fff; padding: 12px 16px;
-    display: flex; justify-content: space-between; align-items: center;
-    position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-  }
-  header h1 { margin: 0; font-size: 1.1rem; }
-  .shift-badge {
-    font-size: 0.78rem; padding: 4px 10px; border-radius: 20px;
-    background: var(--success); color: #fff; font-weight: bold;
-  }
-  .shift-badge.closed { background: var(--danger); }
+  * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--bg-dark); color: var(--text); padding-bottom: 65px; }
 
-  /* Containers */
-  .screen { display: none; padding: 12px; max-width: 600px; margin: 0 auto; }
+  /* Top Action Bar (Aronium Style) */
+  .top-bar {
+    background: #141414; border-bottom: 1px solid var(--border);
+    padding: 8px 10px; display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .top-bar h1 { margin: 0; font-size: 1rem; color: #fff; display: flex; align-items: center; gap: 6px; }
+  .shift-pill {
+    font-size: 0.75rem; padding: 4px 10px; border-radius: 4px; font-weight: bold;
+    background: var(--green); color: #fff;
+  }
+  .shift-pill.closed { background: var(--red); }
+
+  /* Screens */
+  .screen { display: none; padding: 10px; max-width: 900px; margin: 0 auto; }
   .screen.active { display: block; }
 
-  /* Cards & Buttons */
+  /* Cards & Inputs */
   .card {
-    background: var(--surface); border-radius: 12px; padding: 14px;
-    margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); border: 1px solid var(--border);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 4px; padding: 14px; margin-bottom: 10px;
   }
-  .btn {
-    border: none; border-radius: 10px; padding: 12px 16px; font-size: 0.95rem;
-    font-weight: bold; cursor: pointer; width: 100%; transition: 0.15s;
-  }
-  .btn:active { transform: scale(0.98); }
-  .btn-primary { background: var(--primary); color: #fff; }
-  .btn-accent { background: var(--accent); color: #1e1b18; }
-  .btn-success { background: var(--success); color: #fff; }
-  .btn-danger { background: var(--danger); color: #fff; }
-  .btn-sm { padding: 7px 12px; font-size: 0.85rem; width: auto; }
-
-  /* Inputs */
   .form-group { margin-bottom: 10px; }
-  .form-group label { display: block; font-size: 0.85rem; margin-bottom: 4px; color: var(--muted); font-weight: bold; }
+  .form-group label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
   input, select {
-    width: 100%; padding: 10px 12px; border: 1px solid var(--border);
-    border-radius: 8px; font-size: 1rem; background: #fff;
+    width: 100%; padding: 10px; background: #181818; border: 1px solid var(--border);
+    color: #fff; border-radius: 4px; font-size: 0.95rem;
   }
+  input:focus, select:focus { outline: none; border-color: var(--blue); }
 
-  /* Tables Grid */
-  .tables-bar {
-    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px;
+  /* Aronium Square Buttons */
+  .aro-btn {
+    background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    padding: 10px 8px; border-radius: 3px; cursor: pointer; font-weight: bold;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; font-size: 0.85rem; transition: 0.1s;
   }
-  .table-chip {
-    min-width: 78px; padding: 10px 8px; border-radius: 10px; text-align: center;
-    background: var(--surface); border: 2px solid var(--border); font-weight: bold;
-    font-size: 0.85rem; cursor: pointer; flex-shrink: 0;
-  }
-  .table-chip.active { border-color: var(--primary); background: #ede6dc; }
-  .table-chip.occupied { background: #fff3cd; border-color: #f59e0b; color: #92400e; }
-  .table-chip span { display: block; font-size: 0.72rem; margin-top: 3px; }
+  .aro-btn:active { background: var(--surface-hover); transform: scale(0.98); }
+  .aro-btn.green { background: var(--green); border-color: #388e3c; color: #fff; }
+  .aro-btn.blue { background: var(--blue); border-color: #1e88e5; color: #fff; }
+  .aro-btn.red { background: var(--red); border-color: #d32f2f; color: #fff; }
+  .aro-btn.orange { background: var(--orange); border-color: #f57c00; color: #fff; }
 
-  /* Categories */
-  .cats-bar { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; }
-  .cat-btn {
-    padding: 7px 14px; border-radius: 20px; border: 1px solid var(--border);
-    background: var(--surface); font-size: 0.85rem; white-space: nowrap; cursor: pointer;
+  /* Tables View (First Screen inside POS) */
+  .tables-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
   }
-  .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .table-tile {
+    background: var(--surface); border: 1px solid var(--border);
+    height: 95px; padding: 10px; display: flex; flex-direction: column;
+    justify-content: space-between; align-items: center; cursor: pointer;
+    position: relative; border-radius: 3px;
+  }
+  .table-tile:active { background: var(--surface-hover); }
+  .table-tile.occupied {
+    background: #2b2112; border: 1px solid var(--orange);
+  }
+  .table-tile.takeaway {
+    background: #162635; border: 1px solid var(--blue);
+  }
+  .table-title { font-weight: bold; font-size: 1rem; margin-top: 8px; }
+  .table-amount { font-size: 0.85rem; color: var(--muted); font-family: monospace; }
+  .table-tile.occupied .table-amount { color: #ffb74d; font-weight: bold; }
+  .table-status-dot {
+    position: absolute; top: 6px; right: 6px; width: 8px; height: 8px;
+    border-radius: 50%; background: var(--green-bright);
+  }
+  .table-tile.occupied .table-status-dot { background: var(--orange); }
 
-  /* Products Grid */
+  /* Order View (Inside a Table - Aronium Split Layout) */
+  .order-header-bar {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px;
+  }
+  .search-bar-box {
+    display: flex; gap: 6px; margin-bottom: 8px;
+  }
+  .cats-strip {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px;
+  }
+  .cat-tile {
+    background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    padding: 8px 14px; white-space: nowrap; cursor: pointer; font-size: 0.85rem; border-radius: 3px;
+  }
+  .cat-tile.active { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: bold; }
+
+  /* Aronium Product Tiles (Dark boxes with name center & price bottom) */
   .products-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
   }
-  .prod-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    padding: 12px; text-align: center; cursor: pointer; position: relative;
+  .prod-tile {
+    background: var(--surface); border: 1px solid var(--border);
+    height: 92px; padding: 8px; display: flex; flex-direction: column;
+    justify-content: space-between; align-items: center; text-align: center;
+    cursor: pointer; border-radius: 2px;
   }
-  .prod-card:active { background: #f0ebe1; }
-  .prod-name { font-weight: bold; font-size: 0.95rem; margin-bottom: 4px; }
-  .prod-price { color: var(--success); font-weight: bold; font-size: 0.9rem; }
-  .prod-stock { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
-  .prod-stock.low { color: var(--danger); font-weight: bold; }
+  .prod-tile:active { background: #3d3d3d; border-color: #666; }
+  .prod-tile-name {
+    font-weight: bold; font-size: 0.88rem; margin: auto 0; line-height: 1.25;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .prod-tile-price { font-size: 0.8rem; color: var(--muted); font-family: monospace; }
+  .prod-tile-stock { font-size: 0.68rem; color: #ff8a80; }
 
-  /* Cart / Order Box */
-  .cart-box {
-    background: var(--surface); border-radius: 12px; padding: 12px;
-    border: 2px solid var(--primary); margin-top: 10px;
+  /* Cart Panel (Aronium Receipt Panel) */
+  .receipt-panel {
+    background: #181818; border: 1px solid var(--border); border-radius: 3px;
+    padding: 10px; margin-top: 8px;
   }
-  .cart-item {
+  .receipt-title {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 8px 0; border-bottom: 1px dashed var(--border);
+    padding-bottom: 8px; border-bottom: 1px solid var(--border); margin-bottom: 6px;
+    font-size: 0.9rem; color: #90caf9;
   }
-  .qty-controls { display: flex; align-items: center; gap: 8px; }
+  .receipt-list { max-height: 220px; overflow-y: auto; }
+  .receipt-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 7px 4px; border-bottom: 1px solid #262626; font-size: 0.9rem;
+  }
+  .qty-box { display: flex; align-items: center; gap: 8px; }
   .qty-btn {
-    width: 28px; height: 28px; border-radius: 6px; border: none;
-    background: var(--bg); font-weight: bold; font-size: 1.1rem; cursor: pointer;
+    width: 28px; height: 28px; background: var(--surface); border: 1px solid var(--border);
+    color: #fff; font-weight: bold; cursor: pointer; border-radius: 3px;
+  }
+  .receipt-totals {
+    border-top: 1px dashed var(--border); margin-top: 8px; padding-top: 8px;
+  }
+  .total-line {
+    display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: bold; color: #fff;
+  }
+  .checkout-actions {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 10px;
   }
 
-  /* Bottom Nav */
+  /* Bottom Navigation */
   nav {
-    position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
-    display: flex; border-top: 1px solid var(--border); height: 65px; z-index: 100;
+    position: fixed; bottom: 0; left: 0; right: 0; height: 58px;
+    background: #141414; border-top: 1px solid var(--border);
+    display: flex; z-index: 100;
   }
   nav button {
-    flex: 1; border: none; background: none; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; font-size: 0.78rem; color: var(--muted);
-    cursor: pointer; font-weight: bold;
+    flex: 1; background: none; border: none; color: var(--muted);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 0.78rem; cursor: pointer; gap: 3px;
   }
-  nav button.active { color: var(--primary); background: #f8f5f0; border-top: 3px solid var(--primary); }
-  nav button span { font-size: 1.25rem; margin-bottom: 2px; }
+  nav button.active { color: #fff; background: var(--surface); border-top: 2px solid var(--green-bright); }
 
-  /* Stats Grid */
-  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-  .stat-box { background: #f9f7f3; padding: 10px; border-radius: 10px; text-align: center; border: 1px solid var(--border); }
-  .stat-box small { color: var(--muted); display: block; font-size: 0.78rem; }
-  .stat-box strong { font-size: 1.05rem; color: var(--primary); display: block; margin-top: 4px; }
-
+  /* Stats & Lists */
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+  .stat-card { background: #181818; border: 1px solid var(--border); padding: 10px; text-align: center; }
+  .stat-card small { color: var(--muted); display: block; font-size: 0.78rem; }
+  .stat-card strong { font-size: 1.05rem; display: block; margin-top: 4px; }
   .row-between { display: flex; justify-content: space-between; align-items: center; }
-  .badge { padding: 2px 8px; border-radius: 6px; font-size: 0.75rem; background: #eee; }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>☕ كاشير الكافيه</h1>
-  <div id="shiftStatusBadge" class="shift-badge closed">اليوم مغلق</div>
-</header>
+<div class="top-bar">
+  <h1>☕ Aronium Cafe POS</h1>
+  <div id="shiftBadge" class="shift-pill closed">اليوم مغلق</div>
+</div>
 
-<!-- 1. شاشة الكاشير والطاولات -->
+<!-- 1. شاشة الكاشير (طاولات -> أصناف) -->
 <div id="screen-pos" class="screen active">
-  <!-- تنبيه فتح اليوم -->
-  <div id="openDayCard" class="card" style="text-align:center;">
-    <h3>ابدأ يوم عمل جديد</h3>
+  
+  <!-- شاشة فتح اليوم -->
+  <div id="openDayView" class="card" style="text-align:center; margin-top:20px;">
+    <h3 style="margin-top:0;">بدء يوم عمل جديد</h3>
     <p style="font-size:0.85rem; color:var(--muted);">لن يتم تصفير الحسابات عند الساعة 12 ليلاً حتى تضغط على "إنهاء اليوم" بنفسك.</p>
     <div class="form-group" style="text-align:right;">
       <label>تاريخ يوم العمل:</label>
-      <input type="date" id="newDayDate">
+      <input type="date" id="startDateInput">
     </div>
     <div class="form-group" style="text-align:right;">
       <label>المبلغ الافتتاحي بالصندوق (د.ع):</label>
-      <input type="number" id="openingCash" value="0" placeholder="مثلاً: 50000">
+      <input type="number" id="openingCashInput" value="0">
     </div>
-    <button class="btn btn-success" onclick="startNewDay()">فتح اليوم وبدء البيع</button>
+    <button class="aro-btn green" style="width:100%; padding:14px; font-size:1rem;" onclick="startDay()">فتح اليوم والدخول للطاولات</button>
   </div>
 
-  <!-- منطقة البيع الفعلية -->
-  <div id="posWorkspace" style="display:none;">
-    <div class="tables-bar" id="tablesBar"></div>
-    <div class="cats-bar" id="catsBar"></div>
+  <!-- المرحلة 1: شبكة الطاولات (تظهر أولاً) -->
+  <div id="tablesView" style="display:none;">
+    <div class="row-between" style="margin-bottom:8px;">
+      <span style="font-size:0.9rem; color:var(--muted);">اختر الطاولة أو السفري لبدء الطلب:</span>
+      <span id="occupiedCountBadge" style="font-size:0.8rem; color:#ffb74d;"></span>
+    </div>
+    <div class="tables-grid" id="tablesGrid"></div>
+  </div>
+
+  <!-- المرحلة 2: داخل الطاولة (الأصناف + السلة) -->
+  <div id="orderView" style="display:none;">
+    <!-- شريط علوي يشبه Aronium -->
+    <div class="order-header-bar">
+      <button class="aro-btn orange" onclick="backToTables()">🔙 الطاولات<small style="font-size:0.68rem;">تعليق الفاتورة</small></button>
+      <button class="aro-btn" onclick="openMoveTableModal()">🔄 نقل طاولة</button>
+      <button class="aro-btn red" onclick="voidCurrentOrder()">🗑️ إلغاء الفاتورة</button>
+      <div class="aro-btn" style="background:#181818; cursor:default;">
+        <span style="color:#90caf9;" id="activeTableLabel">طاولة 1</span>
+        <small style="font-size:0.68rem; color:var(--muted);">قيد الطلب</small>
+      </div>
+    </div>
+
+    <!-- بحث سريع عن صنف -->
+    <div class="search-bar-box">
+      <input type="text" id="prodSearchInput" placeholder="🔍 البحث عن صنف بالاسم..." oninput="renderOrderScreen()">
+    </div>
+
+    <!-- الأقسام -->
+    <div class="cats-strip" id="catsStrip"></div>
+
+    <!-- شبكة الأصناف بنمط Aronium -->
     <div class="products-grid" id="productsGrid"></div>
 
-    <div class="cart-box">
-      <div class="row-between" style="margin-bottom:8px;">
-        <strong id="currentOrderTitle">طلب: سفري (Takeaway)</strong>
-        <button class="btn btn-danger btn-sm" onclick="clearCurrentOrder()">إفراغ</button>
+    <!-- لوحة الفاتورة والسلة -->
+    <div class="receipt-panel">
+      <div class="receipt-title">
+        <strong>🧾 تفاصيل الفاتورة (<span id="receiptTargetName"></span>)</strong>
+        <span id="itemsCountLabel">0 عناصر</span>
       </div>
-      <div id="cartItems"></div>
-      <div class="row-between" style="margin-top:12px; padding-top:8px; border-top:2px solid var(--border); font-size:1.1rem;">
-        <strong>المجموع:</strong>
-        <strong style="color:var(--success);"><span id="cartTotal">0</span> د.ع</strong>
+      <div class="receipt-list" id="receiptList"></div>
+      <div class="receipt-totals">
+        <div class="total-line">
+          <span>الإجمالي</span>
+          <span id="receiptTotal">0.00</span>
+        </div>
       </div>
-      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:10px;">
-        <button class="btn btn-success" onclick="checkoutOrder('كاش')">💵 قبض (كاش)</button>
-        <button class="btn btn-primary" onclick="checkoutOrder('إلكتروني')">💳 زين كاش / ماستر</button>
+      <div class="checkout-actions">
+        <button class="aro-btn green" onclick="checkout('Cash')">💵 Cash<small style="font-size:0.7rem;">قبض كاش</small></button>
+        <button class="aro-btn blue" onclick="checkout('Card')">💳 Card<small style="font-size:0.7rem;">زين كاش/ماستر</small></button>
+        <button class="aro-btn" onclick="backToTables()">⏸️ تعليق<small style="font-size:0.7rem;">حفظ والرجوع</small></button>
       </div>
     </div>
   </div>
@@ -188,10 +260,10 @@
 <!-- 2. شاشة المنتجات والمخزون -->
 <div id="screen-products" class="screen">
   <div class="card">
-    <h3 style="margin-top:0;">➕ إضافة / تعديل منتج</h3>
+    <h3 style="margin-top:0;">➕ إضافة / تعديل صنف</h3>
     <input type="hidden" id="editProdId">
     <div class="form-group">
-      <label>اسم المنتج:</label>
+      <label>اسم الصنف:</label>
       <input type="text" id="prodName" placeholder="مثلاً: سبانش لاتيه">
     </div>
     <div class="form-group">
@@ -201,6 +273,7 @@
         <option value="قهوة باردة">قهوة باردة</option>
         <option value="عصائر وموهيتو">عصائر وموهيتو</option>
         <option value="حلويات">حلويات</option>
+        <option value="أراكيل">أراكيل</option>
         <option value="أخرى">أخرى</option>
       </select>
     </div>
@@ -218,76 +291,70 @@
       <label>الكمية بالمخزون (اتركه فارغاً للمخزون المفتوح):</label>
       <input type="number" id="prodStock" placeholder="مثلاً: 50">
     </div>
-    <button class="btn btn-primary" onclick="saveProduct()">حفظ المنتج</button>
+    <button class="aro-btn green" style="width:100%; padding:12px;" onclick="saveProduct()">حفظ الصنف</button>
   </div>
 
   <div class="card">
-    <h3 style="margin-top:0;">📦 قائمة المنتجات والمخزون</h3>
+    <h3 style="margin-top:0;">📦 الأصناف والمخزون</h3>
     <div id="productsManageList"></div>
   </div>
 </div>
 
-<!-- 3. شاشة المصاريف اليومية -->
+<!-- 3. شاشة المصاريف -->
 <div id="screen-expenses" class="screen">
   <div class="card">
-    <h3 style="margin-top:0;">💸 تسجيل مصروف لليوم الحالي</h3>
+    <h3 style="margin-top:0;">💸 تسجيل مصروف على اليوم الحالي</h3>
     <div class="form-group">
-      <label>سبب الصرف:</label>
-      <input type="text" id="expTitle" placeholder="مثلاً: شراء حليب، ثلج، أكواب">
+      <label>الوصف:</label>
+      <input type="text" id="expTitle" placeholder="مثلاً: شراء حليب، ثلج، غاز">
     </div>
     <div class="form-group">
       <label>المبلغ (د.ع):</label>
       <input type="number" id="expAmount" placeholder="5000">
     </div>
-    <button class="btn btn-danger" onclick="addExpense()">خصم المصروف من اليوم</button>
+    <button class="aro-btn red" style="width:100%; padding:12px;" onclick="addExpense()">خصم المصروف</button>
   </div>
-
   <div class="card">
-    <h3 style="margin-top:0;">سجل مصاريف اليوم المفتوح</h3>
-    <div id="todayExpensesList"></div>
+    <h3 style="margin-top:0;">مصاريف اليوم المفتوح</h3>
+    <div id="expensesList"></div>
   </div>
 </div>
 
-<!-- 4. شاشة الجرد والتقارير -->
+<!-- 4. شاشة الجرد والأرباح -->
 <div id="screen-reports" class="screen">
-  <!-- ملخص اليوم المفتوح حالياً -->
-  <div class="card" id="activeDayReportCard" style="display:none;">
-    <div class="row-between" style="margin-bottom:10px;">
-      <h3 style="margin:0;">📊 اليوم المفتوح: <span id="repActiveDate"></span></h3>
-    </div>
+  <div class="card" id="activeDaySummaryCard" style="display:none;">
+    <h3 style="margin-top:0;">📊 ملخص اليوم المفتوح (<span id="repDate"></span>)</h3>
     <div class="stats-grid">
-      <div class="stat-box"><small>إجمالي المبيعات</small><strong id="repSales">0 د.ع</strong></div>
-      <div class="stat-box"><small>تكلفة البضاعة</small><strong id="repCost">0 د.ع</strong></div>
-      <div class="stat-box"><small>المصاريف اليومية</small><strong id="repExp" style="color:var(--danger);">0 د.ع</strong></div>
-      <div class="stat-box"><small>صافي الربح</small><strong id="repProfit" style="color:var(--success);">0 د.ع</strong></div>
+      <div class="stat-card"><small>إجمالي المبيعات</small><strong id="repSales">0</strong></div>
+      <div class="stat-card"><small>التكلفة</small><strong id="repCost">0</strong></div>
+      <div class="stat-card"><small>المصاريف</small><strong id="repExp" style="color:#ff8a80;">0</strong></div>
+      <div class="stat-card"><small>صافي الربح</small><strong id="repProfit" style="color:var(--green-bright);">0</strong></div>
     </div>
-    <button class="btn btn-danger" onclick="closeCurrentDay()">🔒 إنهاء اليوم وترحيله للأرشيف</button>
+    <button class="aro-btn red" style="width:100%; padding:14px;" onclick="closeDay()">🔒 إنهاء اليوم وترحيله للأرشيف</button>
   </div>
 
-  <!-- البحث في الأيام السابقة -->
   <div class="card">
-    <h3 style="margin-top:0;">📅 جرد الأيام السابقة (اختر اليوم)</h3>
+    <h3 style="margin-top:0;">📅 أرباح الأيام السابقة (اختر اليوم)</h3>
     <div class="form-group">
-      <select id="historyDateSelect" onchange="renderSelectedHistoryDay()">
-        <option value="">-- اختر يوماً لعرض أرباحه --</option>
+      <select id="historySelect" onchange="renderHistoryDetail()">
+        <option value="">-- اختر تاريخ اليوم --</option>
       </select>
     </div>
-    <div id="historyReportDetails"></div>
+    <div id="historyDetailBox"></div>
   </div>
 
-  <!-- نسخ احتياطي -->
   <div class="card">
     <h4 style="margin-top:0;">⚙️ إعدادات الطاولات والنسخ الاحتياطي</h4>
     <div class="form-group">
       <label>عدد الطاولات في الكافيه:</label>
       <div style="display:flex; gap:8px;">
-        <input type="number" id="tableCountInput" value="8" min="0" max="50">
-        <button class="btn btn-primary btn-sm" onclick="updateTableCount()">تحديث</button>
+        <input type="number" id="tableCountInput" value="12" min="1" max="60">
+        <button class="aro-btn blue" style="padding:0 16px;" onclick="updateTablesCount()">حفظ</button>
       </div>
     </div>
     <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:10px;">
-      <button class="btn btn-accent btn-sm" onclick="exportBackup()">⬇️ حفظ نسخة احتياطية</button>
-      <button class="btn btn-primary btn-sm" onclick="document.getElementById('importFile').click()">⬆️ استعادة نسخة</button>
+      <button class="aro-btn" onclick="exportBackup()">⬇️ تصدير نسخة</button>
+      <button class="aro-btn" onclick="document.getElementById('importFile').click()">⬆️ استيراد نسخة</button>
       <input type="file" id="importFile" style="display:none;" onchange="importBackup(event)">
     </div>
   </div>
@@ -295,145 +362,284 @@
 
 <!-- شريط التنقل السفلي -->
 <nav>
-  <button class="active" onclick="switchScreen('pos', this)"><span>☕</span>الكاشير</button>
-  <button onclick="switchScreen('products', this)"><span>📦</span>المنتجات</button>
-  <button onclick="switchScreen('expenses', this)"><span>💸</span>المصاريف</button>
-  <button onclick="switchScreen('reports', this)"><span>📊</span>الجرد</button>
+  <button class="active" onclick="switchTab('pos', this)"><span>🪑</span>الطاولات والبيع</button>
+  <button onclick="switchTab('products', this)"><span>📦</span>الأصناف</button>
+  <button onclick="switchTab('expenses', this)"><span>💸</span>المصاريف</button>
+  <button onclick="switchTab('reports', this)"><span>📊</span>الجرد</button>
 </nav>
 
 <script>
-// الحالة الأساسية للتطبيق
-let state = JSON.parse(localStorage.getItem('cafe_pos_db')) || {
-  tableCount: 8,
-  activeDay: null, // { date, openingCash, sales: [], expenses: [] }
-  activeOrders: { 'سفري': [] }, // طلبات مفتوحة لكل طاولة
-  currentTarget: 'سفري',
-  selectedCategory: 'الكل',
+let state = JSON.parse(localStorage.getItem('aronium_cafe_db')) || {
+  tableCount: 12,
+  activeDay: null,
+  orders: {}, // { 'سفري': [...], 'طاولة 1': [...] }
+  selectedTarget: null, // null = شاشة الطاولات، اسم الطاولة = داخل الطلب
+  selectedCat: 'الكل',
   products: [
     { id: 1, name: 'إسبريسو', cat: 'قهوة ساخنة', cost: 500, price: 2000, stock: null },
     { id: 2, name: 'أمريكانو', cat: 'قهوة ساخنة', cost: 600, price: 2500, stock: null },
-    { id: 3, name: 'سبانش لاتيه', cat: 'قهوة باردة', cost: 1200, price: 4000, stock: null },
-    { id: 4, name: 'موهيتو ليمون نعناع', cat: 'عصائر وموهيتو', cost: 1000, price: 3500, stock: null },
-    { id: 5, name: 'تشيز كيك', cat: 'حلويات', cost: 2000, price: 4500, stock: 20 }
+    { id: 3, name: 'كابتشينو', cat: 'قهوة ساخنة', cost: 900, price: 3500, stock: null },
+    { id: 4, name: 'سبانش لاتيه', cat: 'قهوة باردة', cost: 1200, price: 4000, stock: null },
+    { id: 5, name: 'آيس أمريكانو', cat: 'قهوة باردة', cost: 700, price: 3000, stock: null },
+    { id: 6, name: 'موهيتو كلاسيك', cat: 'عصائر وموهيتو', cost: 1000, price: 3500, stock: null },
+    { id: 7, name: 'تشيز كيك', cat: 'حلويات', cost: 2000, price: 4500, stock: 15 }
   ],
-  history: [] // الأيام المغلقة
+  history: []
 };
 
-function saveState() {
-  localStorage.setItem('cafe_pos_db', JSON.stringify(state));
+function save() {
+  localStorage.setItem('aronium_cafe_db', JSON.stringify(state));
 }
 
-function formatIQD(num) {
-  return Number(num || 0).toLocaleString('en-US');
+function fmt(n) {
+  return Number(n || 0).toLocaleString('en-US');
 }
 
-// التنقل بين الشاشات
-function switchScreen(name, btn) {
+function switchTab(tab, btn) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById('screen-' + name).classList.add('active');
+  document.getElementById('screen-' + tab).classList.add('active');
   document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (tab === 'pos') state.selectedTarget = null; // عند الضغط على تبويب البيع يرجع للطاولات
   renderAll();
 }
 
-// إدارة اليوم (فتح وإغلاق يدوي)
-function startNewDay() {
-  const dateVal = document.getElementById('newDayDate').value;
-  const openCash = Number(document.getElementById('openingCash').value) || 0;
-  if (!dateVal) return alert('يرجى اختيار تاريخ اليوم');
-  state.activeDay = { date: dateVal, openingCash: openCash, sales: [], expenses: [] };
-  saveState();
+// إدارة اليوم
+function startDay() {
+  const d = document.getElementById('startDateInput').value;
+  const c = Number(document.getElementById('openingCashInput').value) || 0;
+  if (!d) return alert('اختر تاريخ اليوم أولاً');
+  state.activeDay = { date: d, openingCash: c, sales: [], expenses: [] };
+  state.selectedTarget = null;
+  save();
   renderAll();
 }
 
-function closeCurrentDay() {
+function closeDay() {
   if (!state.activeDay) return;
-  const openTables = Object.keys(state.activeOrders).filter(k => state.activeOrders[k].length > 0);
-  if (openTables.length > 0) {
-    return alert('يوجد طلبات مفتوحة لم تُحاسب بعد في: ' + openTables.join('، '));
+  const busy = Object.keys(state.orders).filter(k => state.orders[k] && state.orders[k].length > 0);
+  if (busy.length > 0) {
+    return alert('لا يمكن إنهاء اليوم! توجد طاولات مفتوحة لم تُحاسب بعد:\n' + busy.join(' - '));
   }
-  if (!confirm('هل أنت متأكد من إنهاء اليوم (' + state.activeDay.date + ') وترحيل الحسابات للأرشيف؟')) return;
-  
+  if (!confirm('تأكيد إنهاء يوم (' + state.activeDay.date + ') وترحيله للجرد؟')) return;
   state.history.unshift(state.activeDay);
   state.activeDay = null;
-  saveState();
+  state.selectedTarget = null;
+  save();
   renderAll();
-  alert('تم إغلاق اليوم وحفظ التقرير في الأرشيف بنجاح.');
 }
 
-// الطاولات والطلبات
-function selectTarget(target) {
-  state.currentTarget = target;
-  if (!state.activeOrders[target]) state.activeOrders[target] = [];
+// التنقل بين الطاولات والطلب
+function openTable(targetName) {
+  state.selectedTarget = targetName;
+  if (!state.orders[targetName]) state.orders[targetName] = [];
+  document.getElementById('prodSearchInput').value = '';
   renderPOS();
 }
 
-function addToOrder(prodId) {
-  const prod = state.products.find(p => p.id === prodId);
-  if (!prod) return;
-  if (prod.stock !== null && prod.stock <= 0) {
-    return alert('نفذت الكمية من المخزون لهذا المنتج!');
-  }
-  const order = state.activeOrders[state.currentTarget] || [];
-  const existing = order.find(i => i.id === prodId);
-  if (existing) {
-    if (prod.stock !== null && existing.qty >= prod.stock) return alert('الكمية المطلوبة أكبر من المتوفر بالمخزون');
-    existing.qty++;
+function backToTables() {
+  state.selectedTarget = null;
+  save();
+  renderPOS();
+}
+
+function openMoveTableModal() {
+  const current = state.selectedTarget;
+  const curItems = state.orders[current] || [];
+  if (curItems.length === 0) return alert('الفاتورة فارغة، لا يوجد شيء لنقله.');
+  const destNum = prompt('أدخل رقم الطاولة الجديدة لنقل الطلب إليها (من 1 إلى ' + state.tableCount + '):');
+  if (!destNum) return;
+  const destName = 'طاولة ' + destNum.trim();
+  if (destName === current) return;
+  if (!state.orders[destName]) state.orders[destName] = [];
+  // دمج الأصناف في الطاولة الجديدة
+  curItems.forEach(item => {
+    const ex = state.orders[destName].find(x => x.id === item.id);
+    if (ex) ex.qty += item.qty;
+    else state.orders[destName].push({ ...item });
+  });
+  state.orders[current] = [];
+  state.selectedTarget = destName;
+  save();
+  renderPOS();
+}
+
+// العمليات داخل الفاتورة
+function addItem(prodId) {
+  const p = state.products.find(x => x.id === prodId);
+  if (!p) return;
+  if (p.stock !== null && p.stock <= 0) return alert('نفذت الكمية من المخزون!');
+  
+  const list = state.orders[state.selectedTarget] || [];
+  const ex = list.find(x => x.id === prodId);
+  if (ex) {
+    if (p.stock !== null && ex.qty >= p.stock) return alert('وصلت للحد الأقصى المتوفر بالمخزون');
+    ex.qty++;
   } else {
-    order.push({ id: prod.id, name: prod.name, price: prod.price, cost: prod.cost, qty: 1 });
+    list.push({ id: p.id, name: p.name, price: p.price, cost: p.cost, qty: 1 });
   }
-  state.activeOrders[state.currentTarget] = order;
-  saveState();
-  renderPOS();
+  state.orders[state.selectedTarget] = list;
+  save();
+  renderOrderScreen();
 }
 
-function changeQty(prodId, delta) {
-  let order = state.activeOrders[state.currentTarget] || [];
-  const item = order.find(i => i.id === prodId);
+function updateQty(prodId, delta) {
+  let list = state.orders[state.selectedTarget] || [];
+  const item = list.find(x => x.id === prodId);
   if (!item) return;
   item.qty += delta;
-  if (item.qty <= 0) {
-    order = order.filter(i => i.id !== prodId);
-  }
-  state.activeOrders[state.currentTarget] = order;
-  saveState();
-  renderPOS();
+  if (item.qty <= 0) list = list.filter(x => x.id !== prodId);
+  state.orders[state.selectedTarget] = list;
+  save();
+  renderOrderScreen();
 }
 
-function clearCurrentOrder() {
-  state.activeOrders[state.currentTarget] = [];
-  saveState();
-  renderPOS();
+function voidCurrentOrder() {
+  if (!confirm('هل تريد إلغاء وحذف كل العناصر في ' + state.selectedTarget + '؟')) return;
+  state.orders[state.selectedTarget] = [];
+  save();
+  renderOrderScreen();
 }
 
-function checkoutOrder(method) {
-  const order = state.activeOrders[state.currentTarget] || [];
-  if (order.length === 0) return alert('السلة فارغة!');
-
+function checkout(method) {
+  const list = state.orders[state.selectedTarget] || [];
+  if (list.length === 0) return alert('لا توجد عناصر في الفاتورة!');
+  
   let total = 0, totalCost = 0;
-  order.forEach(item => {
+  list.forEach(item => {
     total += item.price * item.qty;
     totalCost += item.cost * item.qty;
-    // خصم من المخزون
-    const prod = state.products.find(p => p.id === item.id);
-    if (prod && prod.stock !== null) {
-      prod.stock = Math.max(0, prod.stock - item.qty);
-    }
+    const p = state.products.find(x => x.id === item.id);
+    if (p && p.stock !== null) p.stock = Math.max(0, p.stock - item.qty);
   });
 
   state.activeDay.sales.push({
     id: Date.now(),
     time: new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' }),
-    target: state.currentTarget,
-    method: method,
-    items: order,
-    total: total,
+    target: state.selectedTarget,
+    method,
+    items: list,
+    total,
     cost: totalCost
   });
 
-  state.activeOrders[state.currentTarget] = [];
-  saveState();
+  state.orders[state.selectedTarget] = [];
+  state.selectedTarget = null; // يرجع تلقائياً لشاشة الطاولات بعد المحاسبة
+  save();
   renderAll();
+}
+
+// رسم شاشة الكاشير (الطاولات أو داخل الطلب)
+function renderPOS() {
+  const badge = document.getElementById('shiftBadge');
+  const openView = document.getElementById('openDayView');
+  const tablesView = document.getElementById('tablesView');
+  const orderView = document.getElementById('orderView');
+
+  if (!state.activeDay) {
+    badge.textContent = 'اليوم مغلق';
+    badge.classList.add('closed');
+    openView.style.display = 'block';
+    tablesView.style.display = 'none';
+    orderView.style.display = 'none';
+    document.getElementById('startDateInput').value = new Date().toISOString().split('T')[0];
+    return;
+  }
+
+  badge.textContent = 'مفتوح: ' + state.activeDay.date;
+  badge.classList.remove('closed');
+  openView.style.display = 'none';
+
+  if (state.selectedTarget === null) {
+    // عرض شبكة الطاولات
+    tablesView.style.display = 'block';
+    orderView.style.display = 'none';
+    renderTablesGrid();
+  } else {
+    // عرض الأصناف والسلة للطاولة المختارة
+    tablesView.style.display = 'none';
+    orderView.style.display = 'block';
+    renderOrderScreen();
+  }
+}
+
+function renderTablesGrid() {
+  const targets = ['سفري'];
+  for (let i = 1; i <= state.tableCount; i++) targets.push('طاولة ' + i);
+
+  let busyCount = 0;
+  document.getElementById('tablesGrid').innerHTML = targets.map(t => {
+    const ord = state.orders[t] || [];
+    const sum = ord.reduce((s, x) => s + x.price * x.qty, 0);
+    const isBusy = ord.length > 0;
+    if (isBusy && t !== 'سفري') busyCount++;
+    const cls = t === 'سفري' ? 'takeaway' : (isBusy ? 'occupied' : '');
+    return `
+      <div class="table-tile ${cls}" onclick="openTable('${t}')">
+        <span class="table-status-dot"></span>
+        <div class="table-title">${t === 'سفري' ? '🛍️ سفري' : t}</div>
+        <div class="table-amount">${isBusy ? fmt(sum) + ' د.ع' : 'متاحة'}</div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('occupiedCountBadge').textContent = busyCount > 0 ? `طاولات مشغولة: ${busyCount}` : 'جميع الطاولات متاحة';
+}
+
+function renderOrderScreen() {
+  document.getElementById('activeTableLabel').textContent = state.selectedTarget;
+  document.getElementById('receiptTargetName').textContent = state.selectedTarget;
+
+  // الأقسام
+  const cats = ['الكل', ...new Set(state.products.map(p => p.cat))];
+  document.getElementById('catsStrip').innerHTML = cats.map(c =>
+    `<button class="cat-tile ${state.selectedCat === c ? 'active' : ''}" onclick="state.selectedCat='${c}';renderOrderScreen()">${c}</button>`
+  ).join('');
+
+  // تصفية الأصناف بالبحث والقسم
+  const query = document.getElementById('prodSearchInput').value.trim().toLowerCase();
+  const filtered = state.products.filter(p => {
+    const matchCat = state.selectedCat === 'الكل' || p.cat === state.selectedCat;
+    const matchText = !query || p.name.toLowerCase().includes(query);
+    return matchCat && matchText;
+  });
+
+  // شبكة الأصناف بنمط Aronium
+  document.getElementById('productsGrid').innerHTML = filtered.map(p => `
+    <div class="prod-tile" onclick="addItem(${p.id})">
+      <div class="prod-tile-name">${p.name}</div>
+      <div>
+        <div class="prod-tile-price">${fmt(p.price)}</div>
+        ${p.stock !== null ? `<div class="prod-tile-stock">باقي: ${p.stock}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+
+  // السلة
+  const list = state.orders[state.selectedTarget] || [];
+  let total = 0, count = 0;
+  document.getElementById('receiptList').innerHTML = list.length === 0
+    ? '<div style="text-align:center; padding:25px; color:var(--muted);">لا توجد عناصر</div>'
+    : list.map(item => {
+        total += item.price * item.qty;
+        count += item.qty;
+        return `
+          <div class="receipt-row">
+            <div>
+              <strong>${item.name}</strong><br>
+              <small style="color:var(--muted);">${fmt(item.price)} × ${item.qty} = ${fmt(item.price * item.qty)}</small>
+            </div>
+            <div class="qty-box">
+              <button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
+              <strong>${item.qty}</strong>
+              <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+  document.getElementById('itemsCountLabel').textContent = count + ' عناصر';
+  document.getElementById('receiptTotal').textContent = fmt(total) + ' د.ع';
 }
 
 // إدارة المنتجات
@@ -443,10 +649,10 @@ function saveProduct() {
   const cat = document.getElementById('prodCat').value;
   const cost = Number(document.getElementById('prodCost').value) || 0;
   const price = Number(document.getElementById('prodPrice').value) || 0;
-  const stockVal = document.getElementById('prodStock').value;
-  const stock = stockVal === '' ? null : Number(stockVal);
+  const st = document.getElementById('prodStock').value;
+  const stock = st === '' ? null : Number(st);
 
-  if (!name || price <= 0) return alert('يرجى إدخال اسم المنتج وسعر البيع');
+  if (!name || price <= 0) return alert('أدخل اسم الصنف وسعر البيع');
 
   if (id) {
     const idx = state.products.findIndex(p => p.id == id);
@@ -460,12 +666,12 @@ function saveProduct() {
   document.getElementById('prodCost').value = '';
   document.getElementById('prodPrice').value = '';
   document.getElementById('prodStock').value = '';
-  saveState();
+  save();
   renderAll();
-  alert('تم حفظ المنتج بنجاح');
+  alert('تم حفظ الصنف');
 }
 
-function editProduct(id) {
+function editProd(id) {
   const p = state.products.find(x => x.id === id);
   if (!p) return;
   document.getElementById('editProdId').value = p.id;
@@ -477,217 +683,131 @@ function editProduct(id) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function deleteProduct(id) {
-  if (!confirm('حذف هذا المنتج؟')) return;
+function delProd(id) {
+  if (!confirm('حذف الصنف؟')) return;
   state.products = state.products.filter(p => p.id !== id);
-  saveState();
+  save();
   renderAll();
 }
 
 // المصاريف
 function addExpense() {
-  if (!state.activeDay) return alert('يجب فتح يوم عمل أولاً لتسجيل المصاريف');
+  if (!state.activeDay) return alert('افتح يوم عمل أولاً');
   const title = document.getElementById('expTitle').value.trim();
   const amount = Number(document.getElementById('expAmount').value) || 0;
-  if (!title || amount <= 0) return alert('أدخل سبب الصرف والمبلغ');
-
+  if (!title || amount <= 0) return alert('أدخل الوصف والمبلغ');
   state.activeDay.expenses.push({
-    id: Date.now(),
-    title,
-    amount,
+    id: Date.now(), title, amount,
     time: new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' })
   });
   document.getElementById('expTitle').value = '';
   document.getElementById('expAmount').value = '';
-  saveState();
+  save();
   renderAll();
 }
 
-function updateTableCount() {
-  state.tableCount = Number(document.getElementById('tableCountInput').value) || 0;
-  saveState();
-  renderAll();
-  alert('تم تحديث عدد الطاولات');
-}
-
-// العرض والتحديث
-function renderPOS() {
-  const badge = document.getElementById('shiftStatusBadge');
-  const openCard = document.getElementById('openDayCard');
-  const workspace = document.getElementById('posWorkspace');
-
-  if (!state.activeDay) {
-    badge.textContent = 'اليوم مغلق';
-    badge.classList.add('closed');
-    openCard.style.display = 'block';
-    workspace.style.display = 'none';
-    document.getElementById('newDayDate').value = new Date().toISOString().split('T')[0];
-    return;
-  }
-
-  badge.textContent = 'مفتوح: ' + state.activeDay.date;
-  badge.classList.remove('closed');
-  openCard.style.display = 'none';
-  workspace.style.display = 'block';
-
-  // الطاولات
-  const targets = ['سفري'];
-  for (let i = 1; i <= state.tableCount; i++) targets.push('طاولة ' + i);
-  
-  const tablesBar = document.getElementById('tablesBar');
-  tablesBar.innerHTML = targets.map(t => {
-    const ord = state.activeOrders[t] || [];
-    const sum = ord.reduce((s, x) => s + x.price * x.qty, 0);
-    const isActive = state.currentTarget === t ? 'active' : '';
-    const isOcc = ord.length > 0 ? 'occupied' : '';
-    return `<div class="table-chip ${isActive} ${isOcc}" onclick="selectTarget('${t}')">
-      ${t}<span>${ord.length > 0 ? formatIQD(sum) + ' د.ع' : 'فارغ'}</span>
-    </div>`;
-  }).join('');
-
-  // الأقسام
-  const cats = ['الكل', ...new Set(state.products.map(p => p.cat))];
-  document.getElementById('catsBar').innerHTML = cats.map(c => 
-    `<button class="cat-btn ${state.selectedCategory === c ? 'active' : ''}" onclick="state.selectedCategory='${c}';renderPOS()">${c}</button>`
-  ).join('');
-
-  // المنتجات
-  const filtered = state.selectedCategory === 'الكل' ? state.products : state.products.filter(p => p.cat === state.selectedCategory);
-  document.getElementById('productsGrid').innerHTML = filtered.map(p => {
-    const stockTxt = p.stock === null ? 'مخزون مفتوح' : `المتبقي: ${p.stock}`;
-    const lowCls = (p.stock !== null && p.stock <= 5) ? 'low' : '';
-    return `<div class="prod-card" onclick="addToOrder(${p.id})">
-      <div class="prod-name">${p.name}</div>
-      <div class="prod-price">${formatIQD(p.price)} د.ع</div>
-      <div class="prod-stock ${lowCls}">${stockTxt}</div>
-    </div>`;
-  }).join('');
-
-  // السلة الحالية
-  document.getElementById('currentOrderTitle').textContent = 'الطلب الحالي: ' + state.currentTarget;
-  const curOrd = state.activeOrders[state.currentTarget] || [];
-  let total = 0;
-  document.getElementById('cartItems').innerHTML = curOrd.length === 0 
-    ? '<p style="text-align:center;color:var(--muted);font-size:0.85rem;">اضغط على المنتجات لإضافتها</p>'
-    : curOrd.map(item => {
-        total += item.price * item.qty;
-        return `<div class="cart-item">
-          <div><strong>${item.name}</strong><br><small>${formatIQD(item.price)} × ${item.qty}</small></div>
-          <div class="qty-controls">
-            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-            <strong>${item.qty}</strong>
-            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
-          </div>
-        </div>`;
-      }).join('');
-  document.getElementById('cartTotal').textContent = formatIQD(total);
-}
-
-function calcDaySummary(dayObj) {
-  let sales = 0, cost = 0, cashSales = 0, cardSales = 0;
-  dayObj.sales.forEach(s => {
-    sales += s.total;
-    cost += s.cost;
-    if (s.method === 'كاش') cashSales += s.total;
-    else cardSales += s.total;
+// الجرد والتقارير
+function summarizeDay(d) {
+  let sales = 0, cost = 0, cash = 0, card = 0;
+  d.sales.forEach(s => {
+    sales += s.total; cost += s.cost;
+    if (s.method === 'Cash') cash += s.total; else card += s.total;
   });
-  const expenses = dayObj.expenses.reduce((sum, e) => sum + e.amount, 0);
-  const netProfit = sales - cost - expenses;
-  return { sales, cost, expenses, netProfit, cashSales, cardSales, count: dayObj.sales.length };
+  const exp = d.expenses.reduce((sum, e) => sum + e.amount, 0);
+  return { sales, cost, exp, profit: sales - cost - exp, cash, card, count: d.sales.length };
 }
 
 function renderReports() {
   document.getElementById('tableCountInput').value = state.tableCount;
-  const activeCard = document.getElementById('activeDayReportCard');
+  const card = document.getElementById('activeDaySummaryCard');
   if (state.activeDay) {
-    activeCard.style.display = 'block';
-    document.getElementById('repActiveDate').textContent = state.activeDay.date;
-    const sum = calcDaySummary(state.activeDay);
-    document.getElementById('repSales').textContent = formatIQD(sum.sales) + ' د.ع';
-    document.getElementById('repCost').textContent = formatIQD(sum.cost) + ' د.ع';
-    document.getElementById('repExp').textContent = formatIQD(sum.expenses) + ' د.ع';
-    document.getElementById('repProfit').textContent = formatIQD(sum.netProfit) + ' د.ع';
+    card.style.display = 'block';
+    document.getElementById('repDate').textContent = state.activeDay.date;
+    const s = summarizeDay(state.activeDay);
+    document.getElementById('repSales').textContent = fmt(s.sales) + ' د.ع';
+    document.getElementById('repCost').textContent = fmt(s.cost) + ' د.ع';
+    document.getElementById('repExp').textContent = fmt(s.exp) + ' د.ع';
+    document.getElementById('repProfit').textContent = fmt(s.profit) + ' د.ع';
   } else {
-    activeCard.style.display = 'none';
+    card.style.display = 'none';
   }
 
-  const sel = document.getElementById('historyDateSelect');
-  const currentVal = sel.value;
-  sel.innerHTML = '<option value="">-- اختر يوماً لعرض أرباحه --</option>' +
-    state.history.map((h, i) => `<option value="${i}">${h.date} (المبيعات: ${formatIQD(calcDaySummary(h).sales)} د.ع)</option>`).join('');
-  sel.value = currentVal;
-  renderSelectedHistoryDay();
+  const sel = document.getElementById('historySelect');
+  const old = sel.value;
+  sel.innerHTML = '<option value="">-- اختر تاريخ اليوم --</option>' +
+    state.history.map((h, i) => `<option value="${i}">${h.date} | مبيعات: ${fmt(summarizeDay(h).sales)} د.ع</option>`).join('');
+  sel.value = old;
+  renderHistoryDetail();
 }
 
-function renderSelectedHistoryDay() {
-  const idx = document.getElementById('historyDateSelect').value;
-  const box = document.getElementById('historyReportDetails');
+function renderHistoryDetail() {
+  const idx = document.getElementById('historySelect').value;
+  const box = document.getElementById('historyDetailBox');
   if (idx === '') { box.innerHTML = ''; return; }
-  const day = state.history[idx];
-  const s = calcDaySummary(day);
+  const s = summarizeDay(state.history[idx]);
   box.innerHTML = `
     <div class="stats-grid">
-      <div class="stat-box"><small>إجمالي المبيعات (${s.count} فاتورة)</small><strong>${formatIQD(s.sales)} د.ع</strong></div>
-      <div class="stat-box"><small>كاش / إلكتروني</small><strong>${formatIQD(s.cashSales)} / ${formatIQD(s.cardSales)}</strong></div>
-      <div class="stat-box"><small>التكلفة + المصاريف</small><strong>${formatIQD(s.cost + s.expenses)} د.ع</strong></div>
-      <div class="stat-box"><small>صافي الربح النهائي</small><strong style="color:var(--success);">${formatIQD(s.netProfit)} د.ع</strong></div>
+      <div class="stat-card"><small>المبيعات (${s.count} فاتورة)</small><strong>${fmt(s.sales)} د.ع</strong></div>
+      <div class="stat-card"><small>كاش / إلكتروني</small><strong>${fmt(s.cash)} / ${fmt(s.card)}</strong></div>
+      <div class="stat-card"><small>التكلفة + المصاريف</small><strong>${fmt(s.cost + s.exp)} د.ع</strong></div>
+      <div class="stat-card"><small>صافي الربح</small><strong style="color:var(--green-bright);">${fmt(s.profit)} د.ع</strong></div>
     </div>
   `;
 }
 
+function updateTablesCount() {
+  state.tableCount = Number(document.getElementById('tableCountInput').value) || 1;
+  save();
+  renderAll();
+  alert('تم تحديث عدد الطاولات');
+}
+
 function renderAll() {
   renderPOS();
-  // المنتجات
   document.getElementById('productsManageList').innerHTML = state.products.map(p => `
-    <div class="cart-item">
+    <div class="receipt-row">
       <div>
-        <strong>${p.name}</strong> <span class="badge">${p.cat}</span><br>
-        <small>بيع: ${formatIQD(p.price)} | تكلفة: ${formatIQD(p.cost)} | مخزون: ${p.stock === null ? 'مفتوح' : p.stock}</small>
+        <strong>${p.name}</strong> <small style="color:var(--muted);">(${p.cat})</small><br>
+        <small style="color:var(--muted);">بيع: ${fmt(p.price)} | تكلفة: ${fmt(p.cost)} | مخزون: ${p.stock === null ? 'مفتوح' : p.stock}</small>
       </div>
-      <div>
-        <button class="btn btn-accent btn-sm" onclick="editProduct(${p.id})">تعديل</button>
-        <button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">حذف</button>
+      <div style="display:flex; gap:4px;">
+        <button class="aro-btn" style="padding:5px 10px;" onclick="editProd(${p.id})">تعديل</button>
+        <button class="aro-btn red" style="padding:5px 10px;" onclick="delProd(${p.id})">حذف</button>
       </div>
     </div>
   `).join('');
 
-  // المصاريف
-  const expList = document.getElementById('todayExpensesList');
+  const expBox = document.getElementById('expensesList');
   if (!state.activeDay || state.activeDay.expenses.length === 0) {
-    expList.innerHTML = '<p style="color:var(--muted);font-size:0.85rem;">لا توجد مصاريف مسجلة لليوم.</p>';
+    expBox.innerHTML = '<div style="color:var(--muted); font-size:0.85rem;">لا توجد مصاريف مسجلة.</div>';
   } else {
-    expList.innerHTML = state.activeDay.expenses.map(e => `
-      <div class="cart-item">
-        <div><strong>${e.title}</strong><br><small>${e.time}</small></div>
-        <strong style="color:var(--danger);">${formatIQD(e.amount)} د.ع</strong>
+    expBox.innerHTML = state.activeDay.expenses.map(e => `
+      <div class="receipt-row">
+        <div><strong>${e.title}</strong><br><small style="color:var(--muted);">${e.time}</small></div>
+        <strong style="color:#ff8a80;">${fmt(e.amount)} د.ع</strong>
       </div>
     `).join('');
   }
   renderReports();
 }
 
-// نسخ احتياطي
 function exportBackup() {
   const blob = new Blob([JSON.stringify(state)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'cafe-pos-backup-' + new Date().toISOString().split('T')[0] + '.json';
+  a.download = 'aronium-cafe-backup-' + new Date().toISOString().split('T')[0] + '.json';
   a.click();
 }
 
 function importBackup(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(ev) {
-    try {
-      state = JSON.parse(ev.target.result);
-      saveState();
-      renderAll();
-      alert('تمت استعادة البيانات بنجاح!');
-    } catch(err) { alert('ملف غير صالح'); }
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    try { state = JSON.parse(ev.target.result); save(); renderAll(); alert('تمت الاستعادة بنجاح'); }
+    catch { alert('ملف غير صالح'); }
   };
-  reader.readAsText(file);
+  r.readAsText(f);
 }
 
 renderAll();
