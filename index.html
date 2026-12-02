@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1e1b18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>كاشير الكافيه - نظام إدارة المبيعات</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --surface: #ffffff;
+    --primary: #3c2a21;
+    --accent: #d4a373;
+    --accent-dark: #b08253;
+    --success: #2d6a4f;
+    --danger: #c1121f;
+    --warning: #e07a5f;
+    --text: #1a1a1a;
+    --muted: #6c757d;
+    --border: #e2dcd0;
+  }
+  * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 75px; }
+  
+  /* Header */
+  header {
+    background: var(--primary); color: #fff; padding: 12px 16px;
+    display: flex; justify-content: space-between; align-items: center;
+    position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  header h1 { margin: 0; font-size: 1.1rem; }
+  .shift-badge {
+    font-size: 0.78rem; padding: 4px 10px; border-radius: 20px;
+    background: var(--success); color: #fff; font-weight: bold;
+  }
+  .shift-badge.closed { background: var(--danger); }
+
+  /* Containers */
+  .screen { display: none; padding: 12px; max-width: 600px; margin: 0 auto; }
+  .screen.active { display: block; }
+
+  /* Cards & Buttons */
+  .card {
+    background: var(--surface); border-radius: 12px; padding: 14px;
+    margin-bottom: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); border: 1px solid var(--border);
+  }
+  .btn {
+    border: none; border-radius: 10px; padding: 12px 16px; font-size: 0.95rem;
+    font-weight: bold; cursor: pointer; width: 100%; transition: 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-accent { background: var(--accent); color: #1e1b18; }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-sm { padding: 7px 12px; font-size: 0.85rem; width: auto; }
+
+  /* Inputs */
+  .form-group { margin-bottom: 10px; }
+  .form-group label { display: block; font-size: 0.85rem; margin-bottom: 4px; color: var(--muted); font-weight: bold; }
+  input, select {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+    border-radius: 8px; font-size: 1rem; background: #fff;
+  }
+
+  /* Tables Grid */
+  .tables-bar {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px;
+  }
+  .table-chip {
+    min-width: 78px; padding: 10px 8px; border-radius: 10px; text-align: center;
+    background: var(--surface); border: 2px solid var(--border); font-weight: bold;
+    font-size: 0.85rem; cursor: pointer; flex-shrink: 0;
+  }
+  .table-chip.active { border-color: var(--primary); background: #ede6dc; }
+  .table-chip.occupied { background: #fff3cd; border-color: #f59e0b; color: #92400e; }
+  .table-chip span { display: block; font-size: 0.72rem; margin-top: 3px; }
+
+  /* Categories */
+  .cats-bar { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 10px; }
+  .cat-btn {
+    padding: 7px 14px; border-radius: 20px; border: 1px solid var(--border);
+    background: var(--surface); font-size: 0.85rem; white-space: nowrap; cursor: pointer;
+  }
+  .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Products Grid */
+  .products-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;
+  }
+  .prod-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px; text-align: center; cursor: pointer; position: relative;
+  }
+  .prod-card:active { background: #f0ebe1; }
+  .prod-name { font-weight: bold; font-size: 0.95rem; margin-bottom: 4px; }
+  .prod-price { color: var(--success); font-weight: bold; font-size: 0.9rem; }
+  .prod-stock { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+  .prod-stock.low { color: var(--danger); font-weight: bold; }
+
+  /* Cart / Order Box */
+  .cart-box {
+    background: var(--surface); border-radius: 12px; padding: 12px;
+    border: 2px solid var(--primary); margin-top: 10px;
+  }
+  .cart-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; border-bottom: 1px dashed var(--border);
+  }
+  .qty-controls { display: flex; align-items: center; gap: 8px; }
+  .qty-btn {
+    width: 28px; height: 28px; border-radius: 6px; border: none;
+    background: var(--bg); font-weight: bold; font-size: 1.1rem; cursor: pointer;
+  }
+
+  /* Bottom Nav */
+  nav {
+    position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
+    display: flex; border-top: 1px solid var(--border); height: 65px; z-index: 100;
+  }
+  nav button {
+    flex: 1; border: none; background: none; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font-size: 0.78rem; color: var(--muted);
+    cursor: pointer; font-weight: bold;
+  }
+  nav button.active { color: var(--primary); background: #f8f5f0; border-top: 3px solid var(--primary); }
+  nav button span { font-size: 1.25rem; margin-bottom: 2px; }
+
+  /* Stats Grid */
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+  .stat-box { background: #f9f7f3; padding: 10px; border-radius: 10px; text-align: center; border: 1px solid var(--border); }
+  .stat-box small { color: var(--muted); display: block; font-size: 0.78rem; }
+  .stat-box strong { font-size: 1.05rem; color: var(--primary); display: block; margin-top: 4px; }
+
+  .row-between { display: flex; justify-content: space-between; align-items: center; }
+  .badge { padding: 2px 8px; border-radius: 6px; font-size: 0.75rem; background: #eee; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>☕ كاشير الكافيه</h1>
+  <div id="shiftStatusBadge" class="shift-badge closed">اليوم مغلق</div>
+</header>
+
+<!-- 1. شاشة الكاشير والطاولات -->
+<div id="screen-pos" class="screen active">
+  <!-- تنبيه فتح اليوم -->
+  <div id="openDayCard" class="card" style="text-align:center;">
+    <h3>ابدأ يوم عمل جديد</h3>
+    <p style="font-size:0.85rem; color:var(--muted);">لن يتم تصفير الحسابات عند الساعة 12 ليلاً حتى تضغط على "إنهاء اليوم" بنفسك.</p>
+    <div class="form-group" style="text-align:right;">
+      <label>تاريخ يوم العمل:</label>
+      <input type="date" id="newDayDate">
+    </div>
+    <div class="form-group" style="text-align:right;">
+      <label>المبلغ الافتتاحي بالصندوق (د.ع):</label>
+      <input type="number" id="openingCash" value="0" placeholder="مثلاً: 50000">
+    </div>
+    <button class="btn btn-success" onclick="startNewDay()">فتح اليوم وبدء البيع</button>
+  </div>
+
+  <!-- منطقة البيع الفعلية -->
+  <div id="posWorkspace" style="display:none;">
+    <div class="tables-bar" id="tablesBar"></div>
+    <div class="cats-bar" id="catsBar"></div>
+    <div class="products-grid" id="productsGrid"></div>
+
+    <div class="cart-box">
+      <div class="row-between" style="margin-bottom:8px;">
+        <strong id="currentOrderTitle">طلب: سفري (Takeaway)</strong>
+        <button class="btn btn-danger btn-sm" onclick="clearCurrentOrder()">إفراغ</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="row-between" style="margin-top:12px; padding-top:8px; border-top:2px solid var(--border); font-size:1.1rem;">
+        <strong>المجموع:</strong>
+        <strong style="color:var(--success);"><span id="cartTotal">0</span> د.ع</strong>
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:10px;">
+        <button class="btn btn-success" onclick="checkoutOrder('كاش')">💵 قبض (كاش)</button>
+        <button class="btn btn-primary" onclick="checkoutOrder('إلكتروني')">💳 زين كاش / ماستر</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. شاشة المنتجات والمخزون -->
+<div id="screen-products" class="screen">
+  <div class="card">
+    <h3 style="margin-top:0;">➕ إضافة / تعديل منتج</h3>
+    <input type="hidden" id="editProdId">
+    <div class="form-group">
+      <label>اسم المنتج:</label>
+      <input type="text" id="prodName" placeholder="مثلاً: سبانش لاتيه">
+    </div>
+    <div class="form-group">
+      <label>القسم:</label>
+      <select id="prodCat">
+        <option value="قهوة ساخنة">قهوة ساخنة</option>
+        <option value="قهوة باردة">قهوة باردة</option>
+        <option value="عصائر وموهيتو">عصائر وموهيتو</option>
+        <option value="حلويات">حلويات</option>
+        <option value="أخرى">أخرى</option>
+      </select>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+      <div class="form-group">
+        <label>سعر التكلفة (د.ع):</label>
+        <input type="number" id="prodCost" placeholder="1000">
+      </div>
+      <div class="form-group">
+        <label>سعر البيع (د.ع):</label>
+        <input type="number" id="prodPrice" placeholder="3500">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>الكمية بالمخزون (اتركه فارغاً للمخزون المفتوح):</label>
+      <input type="number" id="prodStock" placeholder="مثلاً: 50">
+    </div>
+    <button class="btn btn-primary" onclick="saveProduct()">حفظ المنتج</button>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">📦 قائمة المنتجات والمخزون</h3>
+    <div id="productsManageList"></div>
+  </div>
+</div>
+
+<!-- 3. شاشة المصاريف اليومية -->
+<div id="screen-expenses" class="screen">
+  <div class="card">
+    <h3 style="margin-top:0;">💸 تسجيل مصروف لليوم الحالي</h3>
+    <div class="form-group">
+      <label>سبب الصرف:</label>
+      <input type="text" id="expTitle" placeholder="مثلاً: شراء حليب، ثلج، أكواب">
+    </div>
+    <div class="form-group">
+      <label>المبلغ (د.ع):</label>
+      <input type="number" id="expAmount" placeholder="5000">
+    </div>
+    <button class="btn btn-danger" onclick="addExpense()">خصم المصروف من اليوم</button>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">سجل مصاريف اليوم المفتوح</h3>
+    <div id="todayExpensesList"></div>
+  </div>
+</div>
+
+<!-- 4. شاشة الجرد والتقارير -->
+<div id="screen-reports" class="screen">
+  <!-- ملخص اليوم المفتوح حالياً -->
+  <div class="card" id="activeDayReportCard" style="display:none;">
+    <div class="row-between" style="margin-bottom:10px;">
+      <h3 style="margin:0;">📊 اليوم المفتوح: <span id="repActiveDate"></span></h3>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box"><small>إجمالي المبيعات</small><strong id="repSales">0 د.ع</strong></div>
+      <div class="stat-box"><small>تكلفة البضاعة</small><strong id="repCost">0 د.ع</strong></div>
+      <div class="stat-box"><small>المصاريف اليومية</small><strong id="repExp" style="color:var(--danger);">0 د.ع</strong></div>
+      <div class="stat-box"><small>صافي الربح</small><strong id="repProfit" style="color:var(--success);">0 د.ع</strong></div>
+    </div>
+    <button class="btn btn-danger" onclick="closeCurrentDay()">🔒 إنهاء اليوم وترحيله للأرشيف</button>
+  </div>
+
+  <!-- البحث في الأيام السابقة -->
+  <div class="card">
+    <h3 style="margin-top:0;">📅 جرد الأيام السابقة (اختر اليوم)</h3>
+    <div class="form-group">
+      <select id="historyDateSelect" onchange="renderSelectedHistoryDay()">
+        <option value="">-- اختر يوماً لعرض أرباحه --</option>
+      </select>
+    </div>
+    <div id="historyReportDetails"></div>
+  </div>
+
+  <!-- نسخ احتياطي -->
+  <div class="card">
+    <h4 style="margin-top:0;">⚙️ إعدادات الطاولات والنسخ الاحتياطي</h4>
+    <div class="form-group">
+      <label>عدد الطاولات في الكافيه:</label>
+      <div style="display:flex; gap:8px;">
+        <input type="number" id="tableCountInput" value="8" min="0" max="50">
+        <button class="btn btn-primary btn-sm" onclick="updateTableCount()">تحديث</button>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:10px;">
+      <button class="btn btn-accent btn-sm" onclick="exportBackup()">⬇️ حفظ نسخة احتياطية</button>
+      <button class="btn btn-primary btn-sm" onclick="document.getElementById('importFile').click()">⬆️ استعادة نسخة</button>
+      <input type="file" id="importFile" style="display:none;" onchange="importBackup(event)">
+    </div>
+  </div>
+</div>
+
+<!-- شريط التنقل السفلي -->
+<nav>
+  <button class="active" onclick="switchScreen('pos', this)"><span>☕</span>الكاشير</button>
+  <button onclick="switchScreen('products', this)"><span>📦</span>المنتجات</button>
+  <button onclick="switchScreen('expenses', this)"><span>💸</span>المصاريف</button>
+  <button onclick="switchScreen('reports', this)"><span>📊</span>الجرد</button>
+</nav>
+
+<script>
+// الحالة الأساسية للتطبيق
+let state = JSON.parse(localStorage.getItem('cafe_pos_db')) || {
+  tableCount: 8,
+  activeDay: null, // { date, openingCash, sales: [], expenses: [] }
+  activeOrders: { 'سفري': [] }, // طلبات مفتوحة لكل طاولة
+  currentTarget: 'سفري',
+  selectedCategory: 'الكل',
+  products: [
+    { id: 1, name: 'إسبريسو', cat: 'قهوة ساخنة', cost: 500, price: 2000, stock: null },
+    { id: 2, name: 'أمريكانو', cat: 'قهوة ساخنة', cost: 600, price: 2500, stock: null },
+    { id: 3, name: 'سبانش لاتيه', cat: 'قهوة باردة', cost: 1200, price: 4000, stock: null },
+    { id: 4, name: 'موهيتو ليمون نعناع', cat: 'عصائر وموهيتو', cost: 1000, price: 3500, stock: null },
+    { id: 5, name: 'تشيز كيك', cat: 'حلويات', cost: 2000, price: 4500, stock: 20 }
+  ],
+  history: [] // الأيام المغلقة
+};
+
+function saveState() {
+  localStorage.setItem('cafe_pos_db', JSON.stringify(state));
+}
+
+function formatIQD(num) {
+  return Number(num || 0).toLocaleString('en-US');
+}
+
+// التنقل بين الشاشات
+function switchScreen(name, btn) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderAll();
+}
+
+// إدارة اليوم (فتح وإغلاق يدوي)
+function startNewDay() {
+  const dateVal = document.getElementById('newDayDate').value;
+  const openCash = Number(document.getElementById('openingCash').value) || 0;
+  if (!dateVal) return alert('يرجى اختيار تاريخ اليوم');
+  state.activeDay = { date: dateVal, openingCash: openCash, sales: [], expenses: [] };
+  saveState();
+  renderAll();
+}
+
+function closeCurrentDay() {
+  if (!state.activeDay) return;
+  const openTables = Object.keys(state.activeOrders).filter(k => state.activeOrders[k].length > 0);
+  if (openTables.length > 0) {
+    return alert('يوجد طلبات مفتوحة لم تُحاسب بعد في: ' + openTables.join('، '));
+  }
+  if (!confirm('هل أنت متأكد من إنهاء اليوم (' + state.activeDay.date + ') وترحيل الحسابات للأرشيف؟')) return;
+  
+  state.history.unshift(state.activeDay);
+  state.activeDay = null;
+  saveState();
+  renderAll();
+  alert('تم إغلاق اليوم وحفظ التقرير في الأرشيف بنجاح.');
+}
+
+// الطاولات والطلبات
+function selectTarget(target) {
+  state.currentTarget = target;
+  if (!state.activeOrders[target]) state.activeOrders[target] = [];
+  renderPOS();
+}
+
+function addToOrder(prodId) {
+  const prod = state.products.find(p => p.id === prodId);
+  if (!prod) return;
+  if (prod.stock !== null && prod.stock <= 0) {
+    return alert('نفذت الكمية من المخزون لهذا المنتج!');
+  }
+  const order = state.activeOrders[state.currentTarget] || [];
+  const existing = order.find(i => i.id === prodId);
+  if (existing) {
+    if (prod.stock !== null && existing.qty >= prod.stock) return alert('الكمية المطلوبة أكبر من المتوفر بالمخزون');
+    existing.qty++;
+  } else {
+    order.push({ id: prod.id, name: prod.name, price: prod.price, cost: prod.cost, qty: 1 });
+  }
+  state.activeOrders[state.currentTarget] = order;
+  saveState();
+  renderPOS();
+}
+
+function changeQty(prodId, delta) {
+  let order = state.activeOrders[state.currentTarget] || [];
+  const item = order.find(i => i.id === prodId);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    order = order.filter(i => i.id !== prodId);
+  }
+  state.activeOrders[state.currentTarget] = order;
+  saveState();
+  renderPOS();
+}
+
+function clearCurrentOrder() {
+  state.activeOrders[state.currentTarget] = [];
+  saveState();
+  renderPOS();
+}
+
+function checkoutOrder(method) {
+  const order = state.activeOrders[state.currentTarget] || [];
+  if (order.length === 0) return alert('السلة فارغة!');
+
+  let total = 0, totalCost = 0;
+  order.forEach(item => {
+    total += item.price * item.qty;
+    totalCost += item.cost * item.qty;
+    // خصم من المخزون
+    const prod = state.products.find(p => p.id === item.id);
+    if (prod && prod.stock !== null) {
+      prod.stock = Math.max(0, prod.stock - item.qty);
+    }
+  });
+
+  state.activeDay.sales.push({
+    id: Date.now(),
+    time: new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' }),
+    target: state.currentTarget,
+    method: method,
+    items: order,
+    total: total,
+    cost: totalCost
+  });
+
+  state.activeOrders[state.currentTarget] = [];
+  saveState();
+  renderAll();
+}
+
+// إدارة المنتجات
+function saveProduct() {
+  const id = document.getElementById('editProdId').value;
+  const name = document.getElementById('prodName').value.trim();
+  const cat = document.getElementById('prodCat').value;
+  const cost = Number(document.getElementById('prodCost').value) || 0;
+  const price = Number(document.getElementById('prodPrice').value) || 0;
+  const stockVal = document.getElementById('prodStock').value;
+  const stock = stockVal === '' ? null : Number(stockVal);
+
+  if (!name || price <= 0) return alert('يرجى إدخال اسم المنتج وسعر البيع');
+
+  if (id) {
+    const idx = state.products.findIndex(p => p.id == id);
+    if (idx > -1) state.products[idx] = { id: Number(id), name, cat, cost, price, stock };
+  } else {
+    state.products.push({ id: Date.now(), name, cat, cost, price, stock });
+  }
+
+  document.getElementById('editProdId').value = '';
+  document.getElementById('prodName').value = '';
+  document.getElementById('prodCost').value = '';
+  document.getElementById('prodPrice').value = '';
+  document.getElementById('prodStock').value = '';
+  saveState();
+  renderAll();
+  alert('تم حفظ المنتج بنجاح');
+}
+
+function editProduct(id) {
+  const p = state.products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('editProdId').value = p.id;
+  document.getElementById('prodName').value = p.name;
+  document.getElementById('prodCat').value = p.cat;
+  document.getElementById('prodCost').value = p.cost;
+  document.getElementById('prodPrice').value = p.price;
+  document.getElementById('prodStock').value = p.stock === null ? '' : p.stock;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function deleteProduct(id) {
+  if (!confirm('حذف هذا المنتج؟')) return;
+  state.products = state.products.filter(p => p.id !== id);
+  saveState();
+  renderAll();
+}
+
+// المصاريف
+function addExpense() {
+  if (!state.activeDay) return alert('يجب فتح يوم عمل أولاً لتسجيل المصاريف');
+  const title = document.getElementById('expTitle').value.trim();
+  const amount = Number(document.getElementById('expAmount').value) || 0;
+  if (!title || amount <= 0) return alert('أدخل سبب الصرف والمبلغ');
+
+  state.activeDay.expenses.push({
+    id: Date.now(),
+    title,
+    amount,
+    time: new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' })
+  });
+  document.getElementById('expTitle').value = '';
+  document.getElementById('expAmount').value = '';
+  saveState();
+  renderAll();
+}
+
+function updateTableCount() {
+  state.tableCount = Number(document.getElementById('tableCountInput').value) || 0;
+  saveState();
+  renderAll();
+  alert('تم تحديث عدد الطاولات');
+}
+
+// العرض والتحديث
+function renderPOS() {
+  const badge = document.getElementById('shiftStatusBadge');
+  const openCard = document.getElementById('openDayCard');
+  const workspace = document.getElementById('posWorkspace');
+
+  if (!state.activeDay) {
+    badge.textContent = 'اليوم مغلق';
+    badge.classList.add('closed');
+    openCard.style.display = 'block';
+    workspace.style.display = 'none';
+    document.getElementById('newDayDate').value = new Date().toISOString().split('T')[0];
+    return;
+  }
+
+  badge.textContent = 'مفتوح: ' + state.activeDay.date;
+  badge.classList.remove('closed');
+  openCard.style.display = 'none';
+  workspace.style.display = 'block';
+
+  // الطاولات
+  const targets = ['سفري'];
+  for (let i = 1; i <= state.tableCount; i++) targets.push('طاولة ' + i);
+  
+  const tablesBar = document.getElementById('tablesBar');
+  tablesBar.innerHTML = targets.map(t => {
+    const ord = state.activeOrders[t] || [];
+    const sum = ord.reduce((s, x) => s + x.price * x.qty, 0);
+    const isActive = state.currentTarget === t ? 'active' : '';
+    const isOcc = ord.length > 0 ? 'occupied' : '';
+    return `<div class="table-chip ${isActive} ${isOcc}" onclick="selectTarget('${t}')">
+      ${t}<span>${ord.length > 0 ? formatIQD(sum) + ' د.ع' : 'فارغ'}</span>
+    </div>`;
+  }).join('');
+
+  // الأقسام
+  const cats = ['الكل', ...new Set(state.products.map(p => p.cat))];
+  document.getElementById('catsBar').innerHTML = cats.map(c => 
+    `<button class="cat-btn ${state.selectedCategory === c ? 'active' : ''}" onclick="state.selectedCategory='${c}';renderPOS()">${c}</button>`
+  ).join('');
+
+  // المنتجات
+  const filtered = state.selectedCategory === 'الكل' ? state.products : state.products.filter(p => p.cat === state.selectedCategory);
+  document.getElementById('productsGrid').innerHTML = filtered.map(p => {
+    const stockTxt = p.stock === null ? 'مخزون مفتوح' : `المتبقي: ${p.stock}`;
+    const lowCls = (p.stock !== null && p.stock <= 5) ? 'low' : '';
+    return `<div class="prod-card" onclick="addToOrder(${p.id})">
+      <div class="prod-name">${p.name}</div>
+      <div class="prod-price">${formatIQD(p.price)} د.ع</div>
+      <div class="prod-stock ${lowCls}">${stockTxt}</div>
+    </div>`;
+  }).join('');
+
+  // السلة الحالية
+  document.getElementById('currentOrderTitle').textContent = 'الطلب الحالي: ' + state.currentTarget;
+  const curOrd = state.activeOrders[state.currentTarget] || [];
+  let total = 0;
+  document.getElementById('cartItems').innerHTML = curOrd.length === 0 
+    ? '<p style="text-align:center;color:var(--muted);font-size:0.85rem;">اضغط على المنتجات لإضافتها</p>'
+    : curOrd.map(item => {
+        total += item.price * item.qty;
+        return `<div class="cart-item">
+          <div><strong>${item.name}</strong><br><small>${formatIQD(item.price)} × ${item.qty}</small></div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+            <strong>${item.qty}</strong>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>`;
+      }).join('');
+  document.getElementById('cartTotal').textContent = formatIQD(total);
+}
+
+function calcDaySummary(dayObj) {
+  let sales = 0, cost = 0, cashSales = 0, cardSales = 0;
+  dayObj.sales.forEach(s => {
+    sales += s.total;
+    cost += s.cost;
+    if (s.method === 'كاش') cashSales += s.total;
+    else cardSales += s.total;
+  });
+  const expenses = dayObj.expenses.reduce((sum, e) => sum + e.amount, 0);
+  const netProfit = sales - cost - expenses;
+  return { sales, cost, expenses, netProfit, cashSales, cardSales, count: dayObj.sales.length };
+}
+
+function renderReports() {
+  document.getElementById('tableCountInput').value = state.tableCount;
+  const activeCard = document.getElementById('activeDayReportCard');
+  if (state.activeDay) {
+    activeCard.style.display = 'block';
+    document.getElementById('repActiveDate').textContent = state.activeDay.date;
+    const sum = calcDaySummary(state.activeDay);
+    document.getElementById('repSales').textContent = formatIQD(sum.sales) + ' د.ع';
+    document.getElementById('repCost').textContent = formatIQD(sum.cost) + ' د.ع';
+    document.getElementById('repExp').textContent = formatIQD(sum.expenses) + ' د.ع';
+    document.getElementById('repProfit').textContent = formatIQD(sum.netProfit) + ' د.ع';
+  } else {
+    activeCard.style.display = 'none';
+  }
+
+  const sel = document.getElementById('historyDateSelect');
+  const currentVal = sel.value;
+  sel.innerHTML = '<option value="">-- اختر يوماً لعرض أرباحه --</option>' +
+    state.history.map((h, i) => `<option value="${i}">${h.date} (المبيعات: ${formatIQD(calcDaySummary(h).sales)} د.ع)</option>`).join('');
+  sel.value = currentVal;
+  renderSelectedHistoryDay();
+}
+
+function renderSelectedHistoryDay() {
+  const idx = document.getElementById('historyDateSelect').value;
+  const box = document.getElementById('historyReportDetails');
+  if (idx === '') { box.innerHTML = ''; return; }
+  const day = state.history[idx];
+  const s = calcDaySummary(day);
+  box.innerHTML = `
+    <div class="stats-grid">
+      <div class="stat-box"><small>إجمالي المبيعات (${s.count} فاتورة)</small><strong>${formatIQD(s.sales)} د.ع</strong></div>
+      <div class="stat-box"><small>كاش / إلكتروني</small><strong>${formatIQD(s.cashSales)} / ${formatIQD(s.cardSales)}</strong></div>
+      <div class="stat-box"><small>التكلفة + المصاريف</small><strong>${formatIQD(s.cost + s.expenses)} د.ع</strong></div>
+      <div class="stat-box"><small>صافي الربح النهائي</small><strong style="color:var(--success);">${formatIQD(s.netProfit)} د.ع</strong></div>
+    </div>
+  `;
+}
+
+function renderAll() {
+  renderPOS();
+  // المنتجات
+  document.getElementById('productsManageList').innerHTML = state.products.map(p => `
+    <div class="cart-item">
+      <div>
+        <strong>${p.name}</strong> <span class="badge">${p.cat}</span><br>
+        <small>بيع: ${formatIQD(p.price)} | تكلفة: ${formatIQD(p.cost)} | مخزون: ${p.stock === null ? 'مفتوح' : p.stock}</small>
+      </div>
+      <div>
+        <button class="btn btn-accent btn-sm" onclick="editProduct(${p.id})">تعديل</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">حذف</button>
+      </div>
+    </div>
+  `).join('');
+
+  // المصاريف
+  const expList = document.getElementById('todayExpensesList');
+  if (!state.activeDay || state.activeDay.expenses.length === 0) {
+    expList.innerHTML = '<p style="color:var(--muted);font-size:0.85rem;">لا توجد مصاريف مسجلة لليوم.</p>';
+  } else {
+    expList.innerHTML = state.activeDay.expenses.map(e => `
+      <div class="cart-item">
+        <div><strong>${e.title}</strong><br><small>${e.time}</small></div>
+        <strong style="color:var(--danger);">${formatIQD(e.amount)} د.ع</strong>
+      </div>
+    `).join('');
+  }
+  renderReports();
+}
+
+// نسخ احتياطي
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'cafe-pos-backup-' + new Date().toISOString().split('T')[0] + '.json';
+  a.click();
+}
+
+function importBackup(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      state = JSON.parse(ev.target.result);
+      saveState();
+      renderAll();
+      alert('تمت استعادة البيانات بنجاح!');
+    } catch(err) { alert('ملف غير صالح'); }
+  };
+  reader.readAsText(file);
+}
+
+renderAll();
+</script>
+</body>
+</html>
