@@ -24,7 +24,6 @@
   * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
   body { margin: 0; background: var(--bg-dark); color: var(--text); padding-bottom: 65px; }
 
-  /* Lock Screen */
   #lockOverlay {
     position: fixed; inset: 0; background: #121212; z-index: 9999;
     display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
@@ -34,7 +33,6 @@
     padding: 24px; width: 100%; max-width: 380px; text-align: center;
   }
 
-  /* Top Bar */
   .top-bar {
     background: #141414; border-bottom: 1px solid var(--border);
     padding: 8px 12px; display: flex; justify-content: space-between; align-items: center;
@@ -49,11 +47,9 @@
   }
   .shift-pill.closed { background: var(--red); }
 
-  /* Screens */
   .screen { display: none; padding: 10px; max-width: 900px; margin: 0 auto; }
   .screen.active { display: block; }
 
-  /* Cards & Inputs */
   .card {
     background: var(--surface); border: 1px solid var(--border);
     border-radius: 4px; padding: 14px; margin-bottom: 10px;
@@ -66,7 +62,6 @@
   }
   input:focus, select:focus { outline: none; border-color: var(--blue); }
 
-  /* Aronium Square Buttons */
   .aro-btn {
     background: var(--surface); border: 1px solid var(--border); color: var(--text);
     padding: 10px 8px; border-radius: 3px; cursor: pointer; font-weight: bold;
@@ -80,7 +75,6 @@
   .aro-btn.orange { background: var(--orange); border-color: #f57c00; color: #fff; }
   .aro-btn.purple { background: var(--purple); border-color: #8e24aa; color: #fff; }
 
-  /* Tables Grid */
   .tables-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .table-tile {
     background: var(--surface); border: 1px solid var(--border);
@@ -99,7 +93,6 @@
   }
   .table-tile.occupied .table-status-dot { background: var(--orange); }
 
-  /* Order Screen */
   .order-header-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
   .cats-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; }
   .cat-tile {
@@ -119,7 +112,6 @@
   .prod-tile-name { font-weight: bold; font-size: 0.85rem; margin: auto 0; line-height: 1.2; }
   .prod-tile-price { font-size: 0.8rem; color: var(--muted); font-family: monospace; }
 
-  /* Receipt Panel */
   .receipt-panel {
     background: #181818; border: 1px solid var(--border); border-radius: 3px; padding: 10px;
   }
@@ -134,7 +126,6 @@
   }
   .checkout-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
 
-  /* Bottom Nav */
   nav {
     position: fixed; bottom: 0; left: 0; right: 0; height: 58px;
     background: #141414; border-top: 1px solid var(--border); display: flex; z-index: 100;
@@ -151,11 +142,11 @@
   .stat-card small { color: var(--muted); display: block; font-size: 0.78rem; }
   .stat-card strong { font-size: 1.05rem; display: block; margin-top: 4px; }
   .row-between { display: flex; justify-content: space-between; align-items: center; }
+  .day-actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 </style>
 </head>
 <body>
 
-<!-- شاشة القفل الرئيسية -->
 <div id="lockOverlay">
   <div class="lock-box">
     <h2 style="margin-top:0;">☕ كاشير الكافيه السحابي</h2>
@@ -164,18 +155,16 @@
       <label>أدخل رمز الدخول (PIN):</label>
       <input type="password" id="pinInput" inputmode="numeric" placeholder="****" style="text-align:center; font-size:1.3rem; letter-spacing:4px;">
     </div>
-    <button class="aro-btn green" style="width:100%; padding:12px; margin-bottom:10px;" onclick="attemptLogin()">دخول للنظام</button>
-    <button class="aro-btn" style="width:100%; font-size:0.8rem;" onclick="requestWhatsAppCode()">📲 طلب رمز دخول المدير عبر واتساب</button>
+    <button type="button" class="aro-btn green" style="width:100%; padding:12px;" onclick="attemptLogin()">دخول للنظام</button>
   </div>
 </div>
 
-<!-- الشريط العلوي -->
 <div class="top-bar">
   <h1><span id="syncDot" class="sync-dot"></span> كاشير الكافيه</h1>
   <div style="display:flex; gap:6px; align-items:center;">
     <span id="roleBadge" style="font-size:0.72rem; background:#333; padding:3px 7px; border-radius:4px;">موظف</span>
     <div id="shiftBadge" class="shift-pill closed">مغلق</div>
-    <button class="aro-btn red" style="padding:3px 8px; font-size:0.75rem;" onclick="logoutSystem()">قفل</button>
+    <button type="button" class="aro-btn red" style="padding:3px 8px; font-size:0.75rem;" onclick="logoutSystem()">قفل</button>
   </div>
 </div>
 
@@ -192,10 +181,9 @@
       <label>المبلغ الافتتاحي بالدرج (د.ع):</label>
       <input type="number" id="openingCashInput" value="0">
     </div>
-    <button class="aro-btn green" style="width:100%; padding:14px;" onclick="startDay()">فتح اليوم والبدء</button>
+    <button type="button" class="aro-btn green" style="width:100%; padding:14px;" onclick="startDay()">فتح اليوم والبدء</button>
   </div>
 
-  <!-- شبكة الطاولات -->
   <div id="tablesView" style="display:none;">
     <div class="row-between" style="margin-bottom:8px;">
       <span style="font-size:0.88rem; color:var(--muted);">اختر الطاولة أو السفري:</span>
@@ -204,12 +192,11 @@
     <div class="tables-grid" id="tablesGrid"></div>
   </div>
 
-  <!-- داخل الطاولة -->
   <div id="orderView" style="display:none;">
     <div class="order-header-bar">
-      <button class="aro-btn orange" onclick="backToTables()">🔙 الطاولات<small style="font-size:0.65rem;">تعليق</small></button>
-      <button class="aro-btn" onclick="moveTable()">🔄 نقل طاولة</button>
-      <button class="aro-btn red" onclick="voidOrder()">🗑️ إلغاء</button>
+      <button type="button" class="aro-btn orange" onclick="backToTables()">🔙 الطاولات<small style="font-size:0.65rem;">تعليق</small></button>
+      <button type="button" class="aro-btn" onclick="moveTable()">🔄 نقل طاولة</button>
+      <button type="button" class="aro-btn red" onclick="voidOrder()">🗑️ إلغاء</button>
       <div class="aro-btn" style="background:#181818; cursor:default;">
         <span style="color:#90caf9;" id="activeTableLabel">طاولة 1</span>
       </div>
@@ -230,19 +217,19 @@
         <span id="receiptTotal">0 د.ع</span>
       </div>
       <div class="checkout-actions">
-        <button class="aro-btn green" onclick="checkout('Cash')">💵 Cash<small style="font-size:0.68rem;">كاش</small></button>
-        <button class="aro-btn blue" onclick="checkout('Card')">💳 Card<small style="font-size:0.68rem;">بطاقة</small></button>
-        <button class="aro-btn purple" onclick="checkoutCredit()">📝 F10 آجل<small style="font-size:0.68rem;">باسم الزبون</small></button>
+        <button type="button" class="aro-btn green" onclick="checkout('Cash')">💵 Cash<small style="font-size:0.68rem;">كاش</small></button>
+        <button type="button" class="aro-btn blue" onclick="checkout('Card')">💳 Card<small style="font-size:0.68rem;">بطاقة</small></button>
+        <button type="button" class="aro-btn purple" onclick="checkoutCredit()">📝 F10 آجل<small style="font-size:0.68rem;">باسم الزبون</small></button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- 2. شاشة الآجل (الديون باسم الزبون) -->
+<!-- 2. شاشة الآجل -->
 <div id="screen-credit" class="screen">
   <div class="card">
     <h3 style="margin-top:0;">📝 سجل الآجل (ديون الزبائن)</h3>
-    <p style="font-size:0.82rem; color:var(--muted);">إجمالي الديون غير المسددة: <strong id="totalCreditSum" style="color:#ffb74d;">0 د.ع</strong></p>
+    <p style="font-size:0.82rem; color:var(--muted);">إجمالي الديون المتبقية: <strong id="totalCreditSum" style="color:#ffb74d;">0 د.ع</strong></p>
     <input type="text" id="creditSearchInput" placeholder="🔍 بحث باسم الزبون..." style="margin-bottom:10px;" oninput="renderCreditScreen()">
     <div id="creditCustomersList"></div>
   </div>
@@ -260,7 +247,7 @@
       <label>المبلغ (د.ع):</label>
       <input type="number" id="expAmount" placeholder="5000">
     </div>
-    <button class="aro-btn red" style="width:100%; padding:12px;" onclick="addExpense()">تسجيل المصروف</button>
+    <button type="button" class="aro-btn red" style="width:100%; padding:12px;" onclick="addExpense()">تسجيل المصروف</button>
   </div>
   <div class="card">
     <h3 style="margin-top:0;">مصاريف اليوم الحالي</h3>
@@ -268,38 +255,37 @@
   </div>
 </div>
 
-<!-- 4. شاشة الإدارة (محمية برمز 24 ساعة عبر واتساب) -->
+<!-- 4. شاشة الإدارة -->
 <div id="screen-admin" class="screen">
-  <!-- قفل الإدارة -->
   <div id="adminGateCard" class="card" style="text-align:center; margin-top:15px;">
     <h3 style="margin-top:0;">🔐 منطقة المدير المحمية</h3>
-    <p style="font-size:0.85rem; color:var(--muted);">المخزون، التكلفة، الجرد، والأرباح محمية برمز مؤقت صالح لمدة 24 ساعة فقط.</p>
+    <p style="font-size:0.85rem; color:var(--muted);">أدخل رمز الإدارة لفتح المخزون والجرد والأرباح لمدة 24 ساعة.</p>
     <div class="form-group">
-      <label>أدخل الرمز المؤقت المرسل على واتسابك:</label>
-      <input type="number" id="adminOtpInput" placeholder="أدخل الرمز المكون من 6 أرقام" style="text-align:center; font-size:1.2rem;">
+      <label>رمز الإدارة:</label>
+      <input type="password" id="adminPinInput" inputmode="numeric" placeholder="****" style="text-align:center; font-size:1.2rem; letter-spacing:4px;">
     </div>
-    <button class="aro-btn green" style="width:100%; padding:12px; margin-bottom:8px;" onclick="verifyAdminOtp()">فتح لوحة الإدارة (لمدة 24 ساعة)</button>
-    <button class="aro-btn blue" style="width:100%; padding:12px;" onclick="requestWhatsAppCode()">📲 إرسال رمز جديد إلى واتسابي</button>
+    <button type="button" class="aro-btn green" style="width:100%; padding:12px;" onclick="verifyAdminPin()">فتح لوحة الإدارة (لمدة 24 ساعة)</button>
   </div>
 
-  <!-- محتوى الإدارة الفعلي -->
   <div id="adminContent" style="display:none;">
-    <!-- التحكم عن بعد بالموظف -->
     <div class="card" style="border-color: var(--orange);">
       <div class="row-between">
         <div>
           <strong style="color:#ffb74d;">🛡️ صلاحية دخول الموظف للرابط</strong>
           <div style="font-size:0.8rem; color:var(--muted);" id="staffStatusText">حالة الموظف: مفعل حالياً</div>
         </div>
-        <button id="toggleStaffBtn" class="aro-btn red" onclick="toggleStaffAccess()">إيقاف الموظف الآن</button>
+        <button type="button" id="toggleStaffBtn" class="aro-btn red" onclick="toggleStaffAccess()">إيقاف الموظف الآن</button>
       </div>
       <div style="margin-top:10px; display:flex; gap:8px;">
         <input type="text" id="staffPinSetting" placeholder="رمز الموظف (مثلاً 1111)">
-        <button class="aro-btn" style="white-space:nowrap;" onclick="updateStaffPin()">تغيير رمز الموظف</button>
+        <button type="button" class="aro-btn" style="white-space:nowrap;" onclick="updateStaffPin()">تغيير رمز الموظف</button>
+      </div>
+      <div style="margin-top:8px; display:flex; gap:8px;">
+        <input type="text" id="adminPinSetting" placeholder="رمز الإدارة الجديد (مثلاً 9999)">
+        <button type="button" class="aro-btn blue" style="white-space:nowrap;" onclick="updateAdminPin()">تغيير رمز الإدارة</button>
       </div>
     </div>
 
-    <!-- الجرد والأرباح -->
     <div class="card" id="activeDaySummaryCard" style="display:none;">
       <h3 style="margin-top:0;">📊 أرباح اليوم المفتوح (<span id="repDate"></span>)</h3>
       <div class="stats-grid">
@@ -308,7 +294,10 @@
         <div class="stat-card"><small>المصاريف</small><strong id="repExp" style="color:#ff8a80;">0</strong></div>
         <div class="stat-card"><small>صافي الربح</small><strong id="repProfit" style="color:var(--green-bright);">0</strong></div>
       </div>
-      <button class="aro-btn red" style="width:100%; padding:14px;" onclick="closeDay()">🔒 إنهاء اليوم وترحيله للأرشيف</button>
+      <div class="day-actions-grid">
+        <button type="button" class="aro-btn orange" style="padding:12px;" onclick="resetCurrentDay()">🔄 تصفير اليوم الحالي</button>
+        <button type="button" class="aro-btn red" style="padding:12px;" onclick="closeDay()">🔒 إنهاء اليوم وترحيله</button>
+      </div>
     </div>
 
     <div class="card">
@@ -319,10 +308,9 @@
       <div id="historyDetailBox"></div>
     </div>
 
-    <!-- إدارة الأصناف والمخزون -->
     <div class="card">
       <h3 style="margin-top:0;">➕ إضافة / تعديل صنف ومخزون</h3>
-      <input type="hidden" id="editProdId">
+      <input type="hidden" id="editProdId" value="">
       <div class="form-group">
         <label>اسم الصنف:</label>
         <input type="text" id="prodName" placeholder="مثلاً: سبانش لاتيه">
@@ -352,30 +340,30 @@
         <label>الكمية بالمخزون (فارغ = مفتوح):</label>
         <input type="number" id="prodStock" placeholder="50">
       </div>
-      <button class="aro-btn green" style="width:100%; padding:12px;" onclick="saveProduct()">حفظ الصنف</button>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="aro-btn green" style="flex:1; padding:12px;" onclick="saveProduct()">💾 حفظ الصنف</button>
+        <button type="button" class="aro-btn" style="padding:12px;" onclick="clearProductForm()">تفريغ</button>
+      </div>
       <div id="productsManageList" style="margin-top:12px;"></div>
     </div>
 
-    <!-- إعدادات الطاولات -->
     <div class="card">
       <h4 style="margin-top:0;">⚙️ عدد الطاولات</h4>
       <div style="display:flex; gap:8px;">
         <input type="number" id="tableCountInput" value="12" min="1" max="60">
-        <button class="aro-btn blue" style="padding:0 16px;" onclick="updateTablesCount()">حفظ</button>
+        <button type="button" class="aro-btn blue" style="padding:0 16px;" onclick="updateTablesCount()">حفظ</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- شريط التنقل السفلي -->
 <nav>
-  <button class="active" onclick="switchTab('pos', this)"><span>🪑</span>الطاولات</button>
-  <button onclick="switchTab('credit', this)"><span>📝</span>الآجل</button>
-  <button onclick="switchTab('expenses', this)"><span>💸</span>المصاريف</button>
-  <button onclick="switchTab('admin', this)"><span>🔐</span>الإدارة</button>
+  <button type="button" class="active" onclick="switchTab('pos', this)"><span>🪑</span>الطاولات</button>
+  <button type="button" onclick="switchTab('credit', this)"><span>📝</span>الآجل</button>
+  <button type="button" onclick="switchTab('expenses', this)"><span>💸</span>المصاريف</button>
+  <button type="button" onclick="switchTab('admin', this)"><span>🔐</span>الإدارة</button>
 </nav>
 
-<!-- Firebase SDKs -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -394,17 +382,14 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const docRef = doc(db, "cafe_system", "main_data");
 
-const OWNER_WHATSAPP = "9647888408811";
-
-// الحالة الافتراضية
 let state = {
   tableCount: 12,
   staffEnabled: true,
   staffPin: "1111",
-  pendingOtp: null, // { code, expiresAt }
+  adminPin: "9999",
   activeDay: null,
   orders: {},
-  credits: [], // { id, customer, amount, items, date, paid }
+  credits: [],
   products: [
     { id: 1, name: 'إسبريسو', cat: 'قهوة ساخنة', cost: 500, price: 2000, stock: null },
     { id: 2, name: 'أمريكانو', cat: 'قهوة ساخنة', cost: 600, price: 2500, stock: null },
@@ -415,35 +400,48 @@ let state = {
   history: []
 };
 
-// حالة الجلسة المحلية للجهاز الحالي
 let session = {
-  loggedInRole: null, // 'staff' or 'admin'
+  loggedInRole: null,
   selectedTarget: null,
   selectedCat: 'الكل'
 };
 
-// حفظ في السحابة
+let isSaving = false;
+
 async function syncSave() {
+  isSaving = true;
+  renderAll();
   try {
     await setDoc(docRef, state);
   } catch (e) {
     console.error("خطأ في المزامنة:", e);
-    alert("تأكد من تفعيل Firestore Database بوضع Test Mode في Firebase!");
+  } finally {
+    setTimeout(() => { isSaving = false; }, 250);
   }
 }
 
-// الاستماع اللحظي للتغييرات من السحابة
 onSnapshot(docRef, (snap) => {
   document.getElementById('syncDot').classList.add('online');
   document.getElementById('lockStatusMsg').textContent = "متصل بالسحابة وجاهز للدخول";
-  
+
   if (snap.exists()) {
-    state = { ...state, ...snap.data() };
+    const data = snap.data();
+    if (!isSaving) {
+      state = {
+        ...state,
+        ...data,
+        products: Array.isArray(data.products) ? data.products : state.products,
+        credits: Array.isArray(data.credits) ? data.credits : [],
+        history: Array.isArray(data.history) ? data.history : [],
+        orders: data.orders && typeof data.orders === 'object' ? data.orders : {}
+      };
+      if (!state.adminPin) state.adminPin = "9999";
+      if (!state.staffPin) state.staffPin = "1111";
+    }
   } else {
-    syncSave(); // إنشاء الوثيقة أول مرة
+    syncSave();
   }
 
-  // طرد الموظف فوراً إذا قام المدير بإيقاف صلاحيته عن بُعد
   if (session.loggedInRole === 'staff' && !state.staffEnabled) {
     session.loggedInRole = null;
     alert("تم إيقاف صلاحية دخول الموظف من قبل الإدارة.");
@@ -455,7 +453,6 @@ onSnapshot(docRef, (snap) => {
 
 function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
 
-// إدارة القفل والصلاحيات
 function checkLockScreen() {
   const overlay = document.getElementById('lockOverlay');
   const adminUnlockedUntil = Number(localStorage.getItem('admin_unlocked_until') || 0);
@@ -472,7 +469,6 @@ function checkLockScreen() {
     document.getElementById('roleBadge').textContent = session.loggedInRole === 'admin' ? 'مدير (24 ساعة)' : 'موظف';
   }
 
-  // فتح أو قفل شاشة الإدارة
   const gate = document.getElementById('adminGateCard');
   const content = document.getElementById('adminContent');
   if (isAdminSessionValid) {
@@ -488,9 +484,8 @@ window.attemptLogin = function() {
   const pin = document.getElementById('pinInput').value.trim();
   if (!pin) return;
 
-  // التحقق من رمز الإدارة المؤقت أو رمز الطوارئ 9999
-  if (pin === "9999" || (state.pendingOtp && pin === String(state.pendingOtp.code))) {
-    const expiry = Date.now() + (24 * 60 * 60 * 1000); // 24 ساعة
+  if (pin === String(state.adminPin)) {
+    const expiry = Date.now() + (24 * 60 * 60 * 1000);
     localStorage.setItem('admin_unlocked_until', expiry);
     session.loggedInRole = 'admin';
     document.getElementById('pinInput').value = '';
@@ -499,8 +494,7 @@ window.attemptLogin = function() {
     return;
   }
 
-  // التحقق من رمز الموظف
-  if (pin === state.staffPin) {
+  if (pin === String(state.staffPin)) {
     if (!state.staffEnabled) {
       return alert("⛔ تم إيقاف دخول الموظف حالياً من قبل المدير.");
     }
@@ -520,28 +514,17 @@ window.logoutSystem = function() {
   checkLockScreen();
 };
 
-window.requestWhatsAppCode = async function() {
-  const code = Math.floor(100000 + Math.random() * 900000); // رمز من 6 أرقام
-  state.pendingOtp = { code: code, createdAt: Date.now() };
-  await syncSave();
-
-  const msg = encodeURIComponent(`رمز الدخول المؤقت لإدارة الكافيه (صالح لمدة 24 ساعة): ${code}`);
-  window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${msg}`, '_blank');
-  alert("تم توليد الرمز وفتح واتساب لإرساله إلى رقمك. أدخل الرمز لفتح الإدارة لمدة 24 ساعة.");
-};
-
-window.verifyAdminOtp = function() {
-  const input = document.getElementById('adminOtpInput').value.trim();
-  if (input === "9999" || (state.pendingOtp && input === String(state.pendingOtp.code))) {
+window.verifyAdminPin = function() {
+  const input = document.getElementById('adminPinInput').value.trim();
+  if (input === String(state.adminPin)) {
     const expiry = Date.now() + (24 * 60 * 60 * 1000);
     localStorage.setItem('admin_unlocked_until', expiry);
     session.loggedInRole = 'admin';
-    document.getElementById('adminOtpInput').value = '';
+    document.getElementById('adminPinInput').value = '';
     checkLockScreen();
     renderAll();
-    alert("تم تفعيل صلاحية المدير لمدة 24 ساعة بنجاح.");
   } else {
-    alert("الرمز غير صحيح!");
+    alert("رمز الإدارة غير صحيح!");
   }
 };
 
@@ -559,7 +542,14 @@ window.updateStaffPin = async function() {
   alert("تم تحديث رمز الموظف بنجاح");
 };
 
-// التنقل بين التبويبات
+window.updateAdminPin = async function() {
+  const newPin = document.getElementById('adminPinSetting').value.trim();
+  if (newPin.length < 4) return alert("يجب أن يكون رمز الإدارة 4 أرقام على الأقل");
+  state.adminPin = newPin;
+  await syncSave();
+  alert("تم تحديث رمز الإدارة بنجاح");
+};
+
 window.switchTab = function(tab, btn) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById('screen-' + tab).classList.add('active');
@@ -570,7 +560,6 @@ window.switchTab = function(tab, btn) {
   renderAll();
 };
 
-// إدارة اليوم
 window.startDay = async function() {
   const d = document.getElementById('startDateInput').value;
   const c = Number(document.getElementById('openingCashInput').value) || 0;
@@ -578,6 +567,19 @@ window.startDay = async function() {
   state.activeDay = { date: d, openingCash: c, sales: [], expenses: [] };
   session.selectedTarget = null;
   await syncSave();
+};
+
+window.resetCurrentDay = async function() {
+  if (!state.activeDay) return;
+  if (!confirm(`هل أنت متأكد من تصفير مبيعات ومصاريف اليوم (${state.activeDay.date}) وإعادتها إلى الصفر؟`)) return;
+  state.activeDay = {
+    date: state.activeDay.date,
+    openingCash: Number(state.activeDay.openingCash) || 0,
+    sales: [],
+    expenses: []
+  };
+  await syncSave();
+  alert("تم تصفير بيانات اليوم الحالي بنجاح");
 };
 
 window.closeDay = async function() {
@@ -592,7 +594,6 @@ window.closeDay = async function() {
   await syncSave();
 };
 
-// الطاولات والطلبات
 window.openTable = function(t) {
   session.selectedTarget = t;
   if (!state.orders) state.orders = {};
@@ -601,10 +602,12 @@ window.openTable = function(t) {
   renderPOS();
 };
 
-window.backToTables = async function() {
+window.backToTables = function() {
   session.selectedTarget = null;
-  await syncSave();
+  document.getElementById('orderView').style.display = 'none';
+  document.getElementById('tablesView').style.display = 'block';
   renderPOS();
+  syncSave();
 };
 
 window.moveTable = async function() {
@@ -625,12 +628,12 @@ window.moveTable = async function() {
 };
 
 window.addItem = async function(prodId) {
-  const p = state.products.find(x => x.id === prodId);
+  const p = state.products.find(x => String(x.id) === String(prodId));
   if (!p) return;
   if (p.stock !== null && p.stock <= 0) return alert('نفذت الكمية من المخزون!');
   if (!state.orders[session.selectedTarget]) state.orders[session.selectedTarget] = [];
   const list = state.orders[session.selectedTarget];
-  const ex = list.find(x => x.id === prodId);
+  const ex = list.find(x => String(x.id) === String(prodId));
   if (ex) {
     if (p.stock !== null && ex.qty >= p.stock) return alert('الكمية غير متوفرة');
     ex.qty++;
@@ -642,10 +645,10 @@ window.addItem = async function(prodId) {
 
 window.updateQty = async function(prodId, delta) {
   let list = state.orders[session.selectedTarget] || [];
-  const item = list.find(x => x.id === prodId);
+  const item = list.find(x => String(x.id) === String(prodId));
   if (!item) return;
   item.qty += delta;
-  if (item.qty <= 0) list = list.filter(x => x.id !== prodId);
+  if (item.qty <= 0) list = list.filter(x => String(x.id) !== String(prodId));
   state.orders[session.selectedTarget] = list;
   await syncSave();
 };
@@ -656,7 +659,6 @@ window.voidOrder = async function() {
   await syncSave();
 };
 
-// المحاسبة (كاش / بطاقة / آجل)
 window.checkout = async function(method) {
   const list = state.orders[session.selectedTarget] || [];
   if (list.length === 0) return alert('الفاتورة فارغة');
@@ -664,7 +666,7 @@ window.checkout = async function(method) {
   list.forEach(i => {
     total += i.price * i.qty;
     totalCost += i.cost * i.qty;
-    const p = state.products.find(x => x.id === i.id);
+    const p = state.products.find(x => String(x.id) === String(i.id));
     if (p && p.stock !== null) p.stock = Math.max(0, p.stock - i.qty);
   });
 
@@ -690,7 +692,7 @@ window.checkoutCredit = async function() {
   list.forEach(i => {
     total += i.price * i.qty;
     totalCost += i.cost * i.qty;
-    const p = state.products.find(x => x.id === i.id);
+    const p = state.products.find(x => String(x.id) === String(i.id));
     if (p && p.stock !== null) p.stock = Math.max(0, p.stock - i.qty);
   });
 
@@ -698,7 +700,8 @@ window.checkoutCredit = async function() {
   state.credits.unshift({
     id: Date.now(),
     customer: customerName.trim(),
-    amount: total,
+    originalAmount: total,
+    remainingAmount: total,
     cost: totalCost,
     date: state.activeDay.date,
     time: new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' }),
@@ -714,24 +717,39 @@ window.checkoutCredit = async function() {
 
 window.payCredit = async function(creditId) {
   if (!state.activeDay) return alert('يجب فتح يوم عمل أولاً لاستلام التسديد في صندوق اليوم');
-  const c = state.credits.find(x => x.id === creditId);
+  const c = state.credits.find(x => String(x.id) === String(creditId));
   if (!c) return;
-  if (!confirm(`تأكيد استلام مبلغ ${fmt(c.amount)} د.ع من الزبون (${c.customer}) وإضافته لمبيعات اليوم؟`)) return;
 
-  c.paid = true;
+  const rem = Number(c.remainingAmount ?? c.amount ?? 0);
+  const inputVal = prompt(`الزبون: ${c.customer}\nالمتبقي بذمته: ${fmt(rem)} د.ع\nأدخل المبلغ الذي سيدفعه الآن (أو اتركه كاملاً للتسديد الكلي):`, rem);
+  if (inputVal === null) return;
+
+  const payAmount = Number(inputVal);
+  if (!payAmount || payAmount <= 0) return alert('أدخل مبلغاً صحيحاً أكبر من صفر');
+  if (payAmount > rem) return alert(`المبلغ المدخل أكبر من المتبقي (${fmt(rem)} د.ع)`);
+
+  const newRemaining = rem - payAmount;
+  c.remainingAmount = newRemaining;
+  c.paid = newRemaining <= 0;
+
+  const costRatio = rem > 0 ? (c.cost || 0) * (payAmount / rem) : 0;
+
   state.activeDay.sales.push({
     id: Date.now(),
     time: new Date().toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' }),
-    target: 'تسديد آجل: ' + c.customer,
+    target: (newRemaining <= 0 ? 'تسديد آجل كامل: ' : 'تسديد جزئي آجل: ') + c.customer,
     method: 'Cash',
     items: [],
-    total: c.amount,
-    cost: c.cost || 0
+    total: payAmount,
+    cost: costRatio
   });
+
   await syncSave();
+  alert(newRemaining <= 0
+    ? `تم تسديد كامل الدين (${fmt(payAmount)} د.ع) للزبون (${c.customer})`
+    : `تم استلام ${fmt(payAmount)} د.ع والمتبقي بذمة (${c.customer}) هو ${fmt(newRemaining)} د.ع`);
 };
 
-// المصاريف
 window.addExpense = async function() {
   if (!state.activeDay) return alert('افتح يوم عمل أولاً');
   const title = document.getElementById('expTitle').value.trim();
@@ -747,56 +765,66 @@ window.addExpense = async function() {
   await syncSave();
 };
 
-// إدارة الأصناف
-window.saveProduct = async function() {
-  const id = document.getElementById('editProdId').value;
-  const name = document.getElementById('prodName').value.trim();
-  const cat = document.getElementById('prodCat').value;
-  const cost = Number(document.getElementById('prodCost').value) || 0;
-  const price = Number(document.getElementById('prodPrice').value) || 0;
-  const st = document.getElementById('prodStock').value;
-  const stock = st === '' ? null : Number(st);
-  if (!name || price <= 0) return alert('أدخل اسم الصنف والسعر');
-
-  if (id) {
-    const idx = state.products.findIndex(p => p.id == id);
-    if (idx > -1) state.products[idx] = { id: Number(id), name, cat, cost, price, stock };
-  } else {
-    state.products.push({ id: Date.now(), name, cat, cost, price, stock });
-  }
+window.clearProductForm = function() {
   document.getElementById('editProdId').value = '';
   document.getElementById('prodName').value = '';
   document.getElementById('prodCost').value = '';
   document.getElementById('prodPrice').value = '';
   document.getElementById('prodStock').value = '';
+};
+
+window.saveProduct = async function() {
+  const idVal = document.getElementById('editProdId').value.trim();
+  const name = document.getElementById('prodName').value.trim();
+  const cat = document.getElementById('prodCat').value;
+  const cost = Number(document.getElementById('prodCost').value) || 0;
+  const price = Number(document.getElementById('prodPrice').value) || 0;
+  const st = document.getElementById('prodStock').value.trim();
+  const stock = st === '' ? null : Math.max(0, Number(st));
+
+  if (!name || price <= 0) return alert('أدخل اسم الصنف وسعر بيع صحيح');
+  if (!Array.isArray(state.products)) state.products = [];
+
+  if (idVal !== '') {
+    const idx = state.products.findIndex(p => String(p.id) === idVal);
+    if (idx > -1) {
+      state.products[idx] = { id: state.products[idx].id, name, cat, cost, price, stock };
+    } else {
+      state.products.push({ id: Date.now(), name, cat, cost, price, stock });
+    }
+  } else {
+    state.products.push({ id: Date.now(), name, cat, cost, price, stock });
+  }
+
+  clearProductForm();
   await syncSave();
-  alert('تم حفظ الصنف ومزامنته سحابياً');
+  alert('تم حفظ الصنف وتحديث القائمة بنجاح');
 };
 
 window.editProd = function(id) {
-  const p = state.products.find(x => x.id === id);
+  const p = state.products.find(x => String(x.id) === String(id));
   if (!p) return;
-  document.getElementById('editProdId').value = p.id;
+  document.getElementById('editProdId').value = String(p.id);
   document.getElementById('prodName').value = p.name;
   document.getElementById('prodCat').value = p.cat;
   document.getElementById('prodCost').value = p.cost;
   document.getElementById('prodPrice').value = p.price;
   document.getElementById('prodStock').value = p.stock === null ? '' : p.stock;
+  document.getElementById('prodName').focus();
 };
 
 window.delProd = async function(id) {
   if (!confirm('حذف الصنف؟')) return;
-  state.products = state.products.filter(p => p.id !== id);
+  state.products = state.products.filter(p => String(p.id) !== String(id));
   await syncSave();
 };
 
 window.updateTablesCount = async function() {
-  state.tableCount = Number(document.getElementById('tableCountInput').value) || 1;
+  state.tableCount = Math.max(1, Math.min(60, Number(document.getElementById('tableCountInput').value) || 12));
   await syncSave();
   alert('تم تحديث عدد الطاولات');
 };
 
-// دوال العرض
 function renderPOS() {
   const badge = document.getElementById('shiftBadge');
   const openView = document.getElementById('openDayView');
@@ -809,7 +837,9 @@ function renderPOS() {
     openView.style.display = 'block';
     tablesView.style.display = 'none';
     orderView.style.display = 'none';
-    document.getElementById('startDateInput').value = new Date().toISOString().split('T')[0];
+    if (!document.getElementById('startDateInput').value) {
+      document.getElementById('startDateInput').value = new Date().toISOString().split('T')[0];
+    }
     return;
   }
 
@@ -817,9 +847,14 @@ function renderPOS() {
   badge.classList.remove('closed');
   openView.style.display = 'none';
 
-  if (!session.selectedTarget) {
-    tablesView.style.display = 'block';
+  const hasValidTarget =
+    session.selectedTarget &&
+    (session.selectedTarget === 'سفري' || /^طاولة \d+$/.test(session.selectedTarget));
+
+  if (!hasValidTarget) {
+    session.selectedTarget = null;
     orderView.style.display = 'none';
+    tablesView.style.display = 'block';
     const targets = ['سفري'];
     for (let i = 1; i <= state.tableCount; i++) targets.push('طاولة ' + i);
     let busy = 0;
@@ -847,16 +882,16 @@ window.renderOrderScreen = function() {
   document.getElementById('activeTableLabel').textContent = session.selectedTarget;
   document.getElementById('receiptTargetName').textContent = session.selectedTarget;
 
-  const cats = ['الكل', ...new Set(state.products.map(p => p.cat))];
+  const cats = ['الكل', ...new Set((state.products || []).map(p => p.cat))];
   document.getElementById('catsStrip').innerHTML = cats.map(c =>
-    `<button class="cat-tile ${session.selectedCat === c ? 'active' : ''}" onclick="session.selectedCat='${c}';renderOrderScreen()">${c}</button>`
+    `<button type="button" class="cat-tile ${session.selectedCat === c ? 'active' : ''}" onclick="session.selectedCat='${c}';renderOrderScreen()">${c}</button>`
   ).join('');
 
   const q = document.getElementById('prodSearchInput').value.trim().toLowerCase();
-  const filtered = state.products.filter(p => (session.selectedCat === 'الكل' || p.cat === session.selectedCat) && (!q || p.name.toLowerCase().includes(q)));
+  const filtered = (state.products || []).filter(p => (session.selectedCat === 'الكل' || p.cat === session.selectedCat) && (!q || p.name.toLowerCase().includes(q)));
 
   document.getElementById('productsGrid').innerHTML = filtered.map(p => `
-    <div class="prod-tile" onclick="addItem(${p.id})">
+    <div class="prod-tile" onclick="addItem('${p.id}')">
       <div class="prod-tile-name">${p.name}</div>
       <div class="prod-tile-price">${fmt(p.price)}</div>
     </div>
@@ -871,9 +906,9 @@ window.renderOrderScreen = function() {
         return `<div class="receipt-row">
           <div><strong>${i.name}</strong><br><small style="color:var(--muted);">${fmt(i.price)} × ${i.qty}</small></div>
           <div style="display:flex; align-items:center; gap:8px;">
-            <button class="qty-btn" onclick="updateQty(${i.id}, -1)">-</button>
+            <button type="button" class="qty-btn" onclick="updateQty('${i.id}', -1)">-</button>
             <strong>${i.qty}</strong>
-            <button class="qty-btn" onclick="updateQty(${i.id}, 1)">+</button>
+            <button type="button" class="qty-btn" onclick="updateQty('${i.id}', 1)">+</button>
           </div>
         </div>`;
       }).join('');
@@ -883,22 +918,29 @@ window.renderOrderScreen = function() {
 
 window.renderCreditScreen = function() {
   const q = document.getElementById('creditSearchInput').value.trim().toLowerCase();
-  const unpaid = (state.credits || []).filter(c => !c.paid && (!q || c.customer.toLowerCase().includes(q)));
-  const totalSum = unpaid.reduce((s, x) => s + x.amount, 0);
+  const unpaid = (state.credits || []).filter(c => {
+    const rem = Number(c.remainingAmount ?? c.amount ?? 0);
+    return !c.paid && rem > 0 && (!q || c.customer.toLowerCase().includes(q));
+  });
+  const totalSum = unpaid.reduce((s, x) => s + Number(x.remainingAmount ?? x.amount ?? 0), 0);
   document.getElementById('totalCreditSum').textContent = fmt(totalSum) + ' د.ع';
 
   document.getElementById('creditCustomersList').innerHTML = unpaid.length === 0
-    ? '<div style="color:var(--muted); text-align:center; padding:15px;">لا توجد ديون مسجلة</div>'
-    : unpaid.map(c => `
+    ? '<div style="color:var(--muted); text-align:center; padding:15px;">لا توجد ديون متبقية</div>'
+    : unpaid.map(c => {
+      const rem = Number(c.remainingAmount ?? c.amount ?? 0);
+      const orig = Number(c.originalAmount ?? c.amount ?? rem);
+      return `
       <div class="receipt-row" style="flex-direction:column; align-items:stretch; gap:6px; padding:10px 0;">
         <div class="row-between">
           <strong style="color:#ffb74d; font-size:1rem;">👤 ${c.customer}</strong>
-          <strong style="color:#fff;">${fmt(c.amount)} د.ع</strong>
+          <strong style="color:#fff;">متبقي: ${fmt(rem)} د.ع</strong>
         </div>
-        <div style="font-size:0.78rem; color:var(--muted);">${c.date} (${c.time}) | ${c.items}</div>
-        <button class="aro-btn green" style="padding:7px;" onclick="payCredit(${c.id})">✅ تسديد واستلام المبلغ</button>
+        <div style="font-size:0.78rem; color:var(--muted);">أصل الدين: ${fmt(orig)} د.ع | ${c.date} (${c.time}) | ${c.items}</div>
+        <button type="button" class="aro-btn green" style="padding:7px;" onclick="payCredit('${c.id}')">💵 تسديد مبلغ (جزئي أو كلي)</button>
       </div>
-    `).join('');
+    `;
+    }).join('');
 };
 
 function summarizeDay(d) {
@@ -928,7 +970,6 @@ function renderAll() {
   renderPOS();
   renderCreditScreen();
 
-  // المصاريف
   const expBox = document.getElementById('expensesList');
   if (!state.activeDay || !state.activeDay.expenses || state.activeDay.expenses.length === 0) {
     expBox.innerHTML = '<div style="color:var(--muted); font-size:0.85rem;">لا توجد مصاريف.</div>';
@@ -941,13 +982,20 @@ function renderAll() {
     `).join('');
   }
 
-  // إعدادات الإدارة
   document.getElementById('staffStatusText').textContent = state.staffEnabled ? 'حالة الموظف: مفعل ويستطيع البيع' : 'حالة الموظف: موقوف ومقفل عن بُعد';
   const tBtn = document.getElementById('toggleStaffBtn');
   tBtn.textContent = state.staffEnabled ? 'إيقاف الموظف الآن' : 'تفعيل الموظف';
   tBtn.className = state.staffEnabled ? 'aro-btn red' : 'aro-btn green';
-  document.getElementById('staffPinSetting').value = state.staffPin;
-  document.getElementById('tableCountInput').value = state.tableCount;
+
+  if (document.activeElement !== document.getElementById('staffPinSetting')) {
+    document.getElementById('staffPinSetting').value = state.staffPin;
+  }
+  if (document.activeElement !== document.getElementById('adminPinSetting')) {
+    document.getElementById('adminPinSetting').value = state.adminPin;
+  }
+  if (document.activeElement !== document.getElementById('tableCountInput')) {
+    document.getElementById('tableCountInput').value = state.tableCount;
+  }
 
   const card = document.getElementById('activeDaySummaryCard');
   if (state.activeDay) {
@@ -976,8 +1024,8 @@ function renderAll() {
         <small style="color:var(--muted);">بيع: ${fmt(p.price)} | تكلفة: ${fmt(p.cost)} | مخزون: ${p.stock === null ? 'مفتوح' : p.stock}</small>
       </div>
       <div style="display:flex; gap:4px;">
-        <button class="aro-btn" style="padding:5px 10px;" onclick="editProd(${p.id})">تعديل</button>
-        <button class="aro-btn red" style="padding:5px 10px;" onclick="delProd(${p.id})">حذف</button>
+        <button type="button" class="aro-btn" style="padding:5px 10px;" onclick="editProd('${p.id}')">تعديل</button>
+        <button type="button" class="aro-btn red" style="padding:5px 10px;" onclick="delProd('${p.id}')">حذف</button>
       </div>
     </div>
   `).join('');
