@@ -164,6 +164,7 @@
   <div style="display:flex; gap:6px; align-items:center;">
     <span id="roleBadge" style="font-size:0.72rem; background:#333; padding:3px 7px; border-radius:4px;">موظف</span>
     <div id="shiftBadge" class="shift-pill closed">مغلق</div>
+    <button type="button" class="aro-btn blue" style="padding:3px 8px; font-size:0.75rem;" onclick="manualSync()">🔄 مزامنة</button>
     <button type="button" class="aro-btn red" style="padding:3px 8px; font-size:0.75rem;" onclick="logoutSystem()">قفل</button>
   </div>
 </div>
@@ -366,7 +367,7 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCAAHJOXiN4uKdFIjx8vQsTBBvEuqZCTTA",
@@ -406,41 +407,18 @@ let session = {
   selectedCat: 'الكل'
 };
 
-let isSaving = false;
-
-async function syncSave() {
-  isSaving = true;
-  renderAll();
-  try {
-    await setDoc(docRef, state);
-  } catch (e) {
-    console.error("خطأ في المزامنة:", e);
-  } finally {
-    setTimeout(() => { isSaving = false; }, 250);
-  }
-}
-
-onSnapshot(docRef, (snap) => {
-  document.getElementById('syncDot').classList.add('online');
-  document.getElementById('lockStatusMsg').textContent = "متصل بالسحابة وجاهز للدخول";
-
-  if (snap.exists()) {
-    const data = snap.data();
-    if (!isSaving) {
-      state = {
-        ...state,
-        ...data,
-        products: Array.isArray(data.products) ? data.products : state.products,
-        credits: Array.isArray(data.credits) ? data.credits : [],
-        history: Array.isArray(data.history) ? data.history : [],
-        orders: data.orders && typeof data.orders === 'object' ? data.orders : {}
-      };
-      if (!state.adminPin) state.adminPin = "9999";
-      if (!state.staffPin) state.staffPin = "1111";
-    }
-  } else {
-    syncSave();
-  }
+function applyCloudData(data) {
+  if (!data) return;
+  state = {
+    ...state,
+    ...data,
+    products: Array.isArray(data.products) ? data.products : state.products,
+    credits: Array.isArray(data.credits) ? data.credits : [],
+    history: Array.isArray(data.history) ? data.history : [],
+    orders: data.orders && typeof data.orders === 'object' ? data.orders : {}
+  };
+  if (!state.adminPin) state.adminPin = "9999";
+  if (!state.staffPin) state.staffPin = "1111";
 
   if (session.loggedInRole === 'staff' && !state.staffEnabled) {
     session.loggedInRole = null;
@@ -449,6 +427,39 @@ onSnapshot(docRef, (snap) => {
 
   checkLockScreen();
   renderAll();
+}
+
+async function syncSave() {
+  renderAll();
+  try {
+    await setDoc(docRef, state);
+  } catch (e) {
+    console.error("خطأ في المزامنة:", e);
+    alert("تعذر الحفظ في السحابة. تحقق من صلاحيات Firestore Rules.");
+  }
+}
+
+window.manualSync = async function() {
+  try {
+    const snap = await getDoc(docRef);
+    if (snap.exists()) {
+      applyCloudData(snap.data());
+      alert("تمت المزامنة مع السحابة بنجاح");
+    }
+  } catch (e) {
+    alert("تعذر الاتصال بالسحابة حالياً");
+  }
+};
+
+onSnapshot(docRef, (snap) => {
+  document.getElementById('syncDot').classList.add('online');
+  document.getElementById('lockStatusMsg').textContent = "متصل بالسحابة وجاهز للدخول";
+
+  if (snap.exists()) {
+    applyCloudData(snap.data());
+  } else {
+    syncSave();
+  }
 });
 
 function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
